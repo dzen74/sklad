@@ -6,13 +6,11 @@
 <meta name="theme-color" content="#FFFBF5">
 <title>Склад · учёт</title>
 
-<!-- PWA: запуск отдельным окном без вкладок и адресной строки -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="application-name" content="Склад">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- iOS Safari: отдельное окно вместо страницы браузера -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Склад">
@@ -29,7 +27,7 @@
   --danger:#C62828; --danger-bg:#FBE3E1;
   --info:#0277BD; --info-bg:#DDEEFB;
   --warn:#B26A00; --warn-bg:#FFEFD2;
-  --cyan:#00838F; --magenta:#AD1457;
+  --cyan:#00838F; --magenta:#AD1457; --violet:#5E35B1;
   --shadow-1:0 1px 3px rgba(60,45,20,.10),0 1px 2px rgba(60,45,20,.06);
   --shadow-2:0 4px 14px rgba(60,45,20,.12),0 2px 4px rgba(60,45,20,.06);
   --shadow-3:0 12px 34px rgba(60,45,20,.18);
@@ -45,7 +43,7 @@
   --danger:#FF8A80; --danger-bg:#3E1C1A;
   --info:#7FC8F8; --info-bg:#12324A;
   --warn:#FFCC80; --warn-bg:#3E2E12;
-  --cyan:#4DD0E1; --magenta:#F48FB1;
+  --cyan:#4DD0E1; --magenta:#F48FB1; --violet:#B39DDB;
   --shadow-1:0 1px 3px rgba(0,0,0,.4);
   --shadow-2:0 4px 14px rgba(0,0,0,.45);
   --shadow-3:0 12px 34px rgba(0,0,0,.6);
@@ -136,10 +134,15 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .grab{width:40px;height:4px;border-radius:4px;background:var(--outline-strong);margin:4px auto 16px}
 .sheet h3{margin:0 0 4px;font-size:19px}
 .sheet .sub{font-size:13px;color:var(--text-2);margin:0 0 14px;line-height:1.5}
-.sku-big{font-size:24px;font-weight:800;word-break:break-all;margin:6px 0}
+.sku-big{font-size:23px;font-weight:800;word-break:break-all;margin:6px 0 2px}
+.name-line{font-size:15px;color:var(--text);margin:2px 0 6px;min-height:20px}
+.stock-line{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sbadge{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--outline);color:var(--text-2)}
+.sbadge.zero{background:var(--danger-bg);color:var(--danger);border-color:transparent}
+.sbadge.low{background:var(--warn-bg);color:var(--warn);border-color:transparent}
 .route-line{font-size:14px;color:var(--text-2);margin:8px 0 4px}
 .route-line b{color:var(--text)}
-.qty{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0}
+.qty{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0}
 .qty button{width:60px;height:60px;border-radius:20px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font-size:28px;cursor:pointer}
 .qty button:active{transform:scale(.92);background:var(--primary-container)}
 .qty span{font-size:36px;font-weight:800;min-width:56px;text-align:center}
@@ -180,13 +183,23 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 .qrbox{background:#fff;border-radius:var(--r-md);padding:16px;display:grid;place-items:center;margin:14px 0;border:1px solid var(--outline)}
 .qrbox svg{width:100%;max-width:280px;height:auto;display:block}
 .warnbox{font-size:13px;line-height:1.55;padding:12px 14px;border-radius:var(--r-sm);background:var(--warn-bg);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);margin:12px 0}
+.errbox{font-size:13px;line-height:1.55;padding:12px 14px;border-radius:var(--r-sm);background:var(--danger-bg);color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 30%,transparent);margin:12px 0}
+.sumbar{display:flex;gap:10px;margin-bottom:10px}
+.sum{flex:1;background:var(--surface);border:1px solid var(--outline);border-radius:var(--r-md);padding:12px;text-align:center;box-shadow:var(--shadow-1)}
+.sum b{display:block;font-size:20px}
+.sum span{font-size:11px;color:var(--text-2)}
+.daysep{font-size:12px;font-weight:800;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin:12px 2px 2px}
+.srow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--outline);box-shadow:var(--shadow-1)}
+.srow .sb{flex:1;min-width:0}
+.srow .st{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .ss{font-size:12px;color:var(--text-2);margin-top:2px}
+.srow .sq{font-size:18px;font-weight:800}
 .toasts{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:95;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;width:calc(100% - 32px);max-width:440px;padding:14px 16px;border-radius:var(--r-md);
   background:var(--text);color:var(--bg);font-size:14px;font-weight:600;box-shadow:var(--shadow-3);animation:toastin .28s both}
 .toast button{margin-left:auto;padding:7px 12px;border-radius:9px;border:none;background:var(--primary);color:var(--on-primary);font-weight:800;cursor:pointer;font-family:inherit}
 @keyframes toastin{from{opacity:0;transform:translateY(16px)}}
 .hidden{display:none!important}
-/* Режим установленного приложения: скрываем кнопку «Установить» */
 .standalone #installBtn{display:none}
 @media (display-mode:standalone){#installBtn{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -196,10 +209,10 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 <div class="app">
   <div class="topbar">
     <div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z" stroke="#241703" stroke-width="2" stroke-linejoin="round"/><path d="M3 8l9 5 9-5M12 13v8" stroke="#241703" stroke-width="2"/></svg></div>
-    <div class="title">Склад<small>учёт · продажи · QR</small></div>
+    <div class="title">Склад<small id="roleLine">учёт · продажи · QR</small></div>
     <div class="grow"></div>
     <div class="netpill"><span class="dot" id="netDot"></span><span id="netText">онлайн</span></div>
-    <button class="iconbtn hidden" id="installBtn" title="Установить как приложение">⬇️</button>
+    <button class="iconbtn hidden" id="installBtn" title="Установить">⬇️</button>
     <button class="iconbtn" id="soundBtn">🔊</button>
     <button class="iconbtn" id="themeBtn">🌙</button>
   </div>
@@ -222,7 +235,11 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
     </button>
     <button class="btn btn-primary btn-big" id="productScanBtn"><span class="ic">📷</span>Сканировать товар</button>
     <div class="spacer"></div>
-    <div class="row" style="margin-top:16px">
+    <div class="row hidden" id="adminRow" style="margin-top:16px">
+      <button class="btn btn-outline btn-mid" id="goStock">📦 Остатки</button>
+      <button class="btn btn-outline btn-mid" id="goSales">📈 Продажи</button>
+    </div>
+    <div class="row" style="margin-top:12px">
       <button class="btn btn-tonal btn-mid" id="goSettings">⚙️ Настройки</button>
       <button class="btn btn-outline btn-mid" id="goJournal">📒 Журнал</button>
     </div>
@@ -237,9 +254,11 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
       <div class="readout mono" id="setUrl">—</div>
       <div class="testline" id="testLine"></div>
       <button class="btn btn-tonal btn-mid" id="testBtn" style="margin-bottom:12px">📡 Проверить связь</button>
+      <button class="btn btn-outline btn-mid hidden" id="sheetBtn" style="margin-bottom:12px">📊 Открыть таблицу</button>
       <button class="btn btn-primary btn-mid" id="rescanBtn" style="margin-bottom:12px">📷 Сканировать новый QR</button>
       <button class="btn btn-outline btn-mid" id="genFromSettings" style="margin-bottom:12px">🔳 Создать QR настройки</button>
       <button class="btn btn-danger btn-mid" id="resetBtn">Сбросить подключение</button>
+      <div class="readout mono" id="buildLine" style="margin-top:14px"></div>
     </div>
     <p class="hint" style="margin-top:16px">Пароль и адрес хранятся только на этом устройстве.</p>
   </section>
@@ -262,6 +281,24 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
       <div>Пока пусто.<br>Отсканируй товар — операция появится здесь сразу.</div>
     </div>
   </section>
+
+  <section class="screen" id="scr-stock">
+    <div class="jbar"><h2>Остатки</h2><button class="iconbtn" id="stockRefresh">⟳</button><button class="iconbtn" id="stockBack">←</button></div>
+    <div class="filters" id="stockFilters"></div>
+    <div class="filters"><button class="chip" id="lowOnly">Только дефицит</button></div>
+    <div class="testline" id="stockState"></div>
+    <div class="jlist" id="stockList"></div>
+    <div class="empty hidden" id="stockEmpty"><div>Нет данных.<br>Нажми ⟳, чтобы загрузить остатки.</div></div>
+  </section>
+
+  <section class="screen" id="scr-sales">
+    <div class="jbar"><h2>Продажи сети</h2><button class="iconbtn" id="salesRefresh">⟳</button><button class="iconbtn" id="salesBack">←</button></div>
+    <div class="filters" id="salesFilters"></div>
+    <div class="sumbar"><div class="sum"><b id="sumCount">0</b><span>продаж</span></div><div class="sum"><b id="sumQty">0</b><span>штук</span></div></div>
+    <div class="testline" id="salesState"></div>
+    <div class="jlist" id="salesList"></div>
+    <div class="empty hidden" id="salesEmpty"><div>Нет данных.<br>Нажми ⟳, чтобы загрузить продажи.</div></div>
+  </section>
 </div>
 
 <div class="scanner" id="scanner">
@@ -280,26 +317,29 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 <div class="scrim" id="scrim"></div>
 
 <div class="sheet" id="confirmSheet">
-  <div class="grab"></div><h3>Подтверждение</h3><p class="sub" id="cfSub"></p>
+  <div class="grab"></div><h3 id="cfTitle">Подтверждение</h3><p class="sub" id="cfSub"></p>
   <div class="sku-big mono" id="cfSku"></div>
+  <div class="name-line" id="cfName"></div>
+  <div class="stock-line" id="cfStock"></div>
   <div class="route-line" id="cfRoute"></div>
+  <div class="errbox hidden" id="cfErr"></div>
   <div class="qty"><button id="qMinus">−</button><span id="qVal">1</span><button id="qPlus">+</button></div>
   <div class="row"><button class="btn btn-outline btn-mid" id="cfCancel">Отмена</button><button class="btn btn-primary btn-mid" id="cfOk">Подтвердить</button></div>
 </div>
 
 <div class="sheet" id="ctxSheet">
   <div class="grab"></div><h3>Тип операции</h3><p class="sub">Что будем сканировать</p>
-  <div class="chips" id="modeChips">
-    <button class="chip" data-m="продажа">🛒 Продажа</button>
-    <button class="chip" data-m="перемещение">🚚 Перемещение</button>
-    <button class="chip" data-m="приход">📥 Приход</button>
-    <button class="chip" data-m="возврат">↩️ Возврат</button>
+  <div class="chips" id="modeChips"></div>
+  <div id="placeBlock"><div class="field-label" id="placeLabel">Магазин</div><div class="chips" id="placeChips"></div></div>
+  <div id="moveBlock" class="hidden">
+    <div class="field-label">Откуда</div><div class="chips" id="fromChips"></div>
+    <div class="field-label">Куда</div><div class="chips" id="toChips"></div>
   </div>
-  <div id="placeBlock"><div class="field-label">Магазин</div>
-    <div class="chips" id="placeChips">
-      <button class="chip" data-p="Магазин1">Магазин1</button><button class="chip" data-p="Магазин2">Магазин2</button>
-      <button class="chip" data-p="Магазин3">Магазин3</button><button class="chip" data-p="Магазин4">Магазин4</button>
-    </div></div>
+  <div id="reasonBlock" class="hidden"><div class="field-label">Причина</div><div class="chips" id="reasonChips"></div></div>
+  <div id="dirBlock" class="hidden"><div class="field-label">Направление</div><div class="chips" id="dirChips">
+    <button class="chip" data-d="minus">− Недостача</button><button class="chip" data-d="plus">+ Излишек</button>
+  </div></div>
+  <div class="warnbox hidden" id="ctxWarn"></div>
   <button class="btn btn-primary btn-mid" id="ctxDone" style="margin-top:18px">Готово</button>
 </div>
 
@@ -314,8 +354,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 <div class="sheet" id="rawSheet">
   <div class="grab"></div><h3>Код прочитан, но не подходит</h3>
   <p class="sub">Вот что реально зашито в этом QR. Сравни с форматом настройки.</p>
-  <div class="field-label">Содержимое кода</div>
-  <div class="readout mono" id="rawText"></div>
+  <div class="field-label">Содержимое кода</div><div class="readout mono" id="rawText"></div>
   <div class="warnbox" id="rawWhy"></div>
   <div class="field-label">Правильный формат</div>
   <div class="readout mono">SKLAD|https://script.google.com/macros/s/…/exec|пароль|1</div>
@@ -328,7 +367,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 
 <div class="sheet" id="genSheet">
   <div class="grab"></div><h3>Создать QR настройки</h3>
-  <p class="sub">Заполни один раз на устройстве администратора, покажи код продавцу — он отсканирует его в приложении.</p>
+  <p class="sub">Заполни на устройстве администратора, покажи код продавцу — он отсканирует его в приложении.</p>
   <div class="field-label">Адрес скрипта (/exec)</div>
   <input id="genUrl" class="mono" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
   <div class="field-label">Пароль SECRET</div>
@@ -339,12 +378,14 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
     <option value="1">Магазин1</option><option value="2">Магазин2</option>
     <option value="3">Магазин3</option><option value="4">Магазин4</option>
   </select>
+  <div class="field-label">Ссылка на таблицу (необязательно, только для админа)</div>
+  <input id="genSheetUrl" class="mono" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off" spellcheck="false">
   <div class="warnbox hidden" id="genWarn"></div>
   <button class="btn btn-primary btn-mid" id="genMake" style="margin-top:14px">Показать QR</button>
   <div class="qrbox hidden" id="genQr"></div>
   <div class="readout mono hidden" id="genStr"></div>
   <div class="row hidden" id="genActions" style="margin-top:12px">
-    <button class="btn btn-outline btn-mid" id="genCopy">Скопировать строку</button>
+    <button class="btn btn-outline btn-mid" id="genCopy">Скопировать</button>
     <button class="btn btn-tonal btn-mid" id="genApply">Применить здесь</button>
   </div>
   <button class="btn btn-outline btn-mid" id="genClose" style="margin-top:12px">Закрыть</button>
@@ -353,24 +394,46 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 <div class="toasts" id="toasts"></div>
 
 <script>
+/* ================= СКЛАД · сборка 2026-12-07 =================
+   Совместимо с Apps Script v4 (token + op, action: info/catalog/sales).
+   Исправлено: порядок очереди (старые первыми), восстановление зависших
+   sending, таймаут запроса, привязка магазина переживает перезапуск,
+   генератор QR доступен только админу, обрезка журнала не трогает очередь.
+   Списание отправляется типом 'корректировка' с причиной в комментарии —
+   так работает на текущем сервере; когда добавишь тип 'списание', поменяй
+   одну строку в buildOp(). */
+const BUILD='2026-12-07';
 const $=id=>document.getElementById(id);
 const SHOPS=['Магазин1','Магазин2','Магазин3','Магазин4'];
-const LS={cfg:'sklad.cfg.v4',ops:'sklad.ops.v4',set:'sklad.set.v4',gen:'sklad.gen.v4'};
-const ICON={продажа:'🛒',перемещение:'🚚',приход:'📥',возврат:'↩️'};
-const CLR={продажа:'var(--primary)',перемещение:'var(--cyan)',приход:'var(--success)',возврат:'var(--magenta)'};
+const PLACES=['Склад'].concat(SHOPS);
+const REASONS=['брак','порча','недостача','образец'];
+const LS={cfg:'sklad.cfg.v5',ops:'sklad.ops.v5',set:'sklad.set.v5',gen:'sklad.gen.v5',cat:'sklad.cat.v5',sal:'sklad.sal.v5'};
+const KINDS={
+  продажа:{icon:'🛒',color:'var(--primary)',label:'Продажа'},
+  перемещение:{icon:'🚚',color:'var(--cyan)',label:'Перемещение'},
+  приход:{icon:'📥',color:'var(--success)',label:'Приход'},
+  возврат:{icon:'↩️',color:'var(--magenta)',label:'Возврат'},
+  списание:{icon:'🗑',color:'var(--danger)',label:'Списание'},
+  корректировка:{icon:'⚖️',color:'var(--violet)',label:'Корректировка'}
+};
 const BADGE={done:'записано',queued:'в очереди',sending:'отправка',failed:'сеть',rejected:'отклонено'};
-let cfg=load(LS.cfg,{url:'',token:''});
+
+let cfg=load(LS.cfg,{url:'',token:'',shop:'0',sheet:''});
 let ops=load(LS.ops,[]);
 let set=load(LS.set,{sound:true,haptic:true,theme:'light'});
-let gen=load(LS.gen,{url:'',token:'',shop:'0'});
-let mode='продажа',place='Магазин1',shopLock=null,qty=1,pendingSku=null;
-let scanner=null,scanPurpose=null,torch=false,flushing=false,view='all',sort='new',audio=null,lastRaw='';
+let gen=load(LS.gen,{url:'',token:'',shop:'0',sheet:''});
+let catalog=load(LS.cat,null), sales=load(LS.sal,null);
+let kind='продажа',place='Магазин1',moveFrom='Склад',moveTo='Магазин1',reason='брак',dir='minus';
+let shopLock=null,qty=1,pendingSku=null,pendingInfo=null;
+let scanner=null,scanPurpose=null,torch=false,flushing=false;
+let view='all',sort='new',stockPlace='Все',lowOnly=false,salesPlace='Все',audio=null;
 
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function uid(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function clean(s){return String(s??'').replace(/[\u200B-\u200D\uFEFF\u00A0]/g,'').trim()}
+function cap(s){s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)}
 
 function beep(f,d,type,g){if(!set.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();
   const o=audio.createOscillator(),ga=audio.createGain();o.type=type||'sine';o.frequency.value=f;ga.gain.value=g||.14;
@@ -388,24 +451,77 @@ $('soundBtn').onclick=()=>{set.sound=!set.sound;applySet();if(set.sound)sOk()};
 $('themeBtn').onclick=()=>{set.theme=set.theme==='dark'?'light':'dark';applySet()};
 
 function show(name){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
-  $('scr-'+name).classList.add('on');if(name==='journal')renderJournal();if(name==='settings')renderSettings();window.scrollTo(0,0)}
+  $('scr-'+name).classList.add('on');
+  if(name==='journal')renderJournal();
+  if(name==='settings')renderSettings();
+  if(name==='stock'){renderStockFilters();renderStock();if(!catalog)loadCatalog()}
+  if(name==='sales'){renderSalesFilters();renderSales();if(!sales)loadSales()}
+  window.scrollTo(0,0)}
 $('goSettings').onclick=()=>show('settings');
 $('goJournal').onclick=()=>show('journal');
+$('goStock').onclick=()=>show('stock');
+$('goSales').onclick=()=>show('sales');
 $('settingsBack').onclick=()=>show('main');
 $('journalBack').onclick=()=>show('main');
+$('stockBack').onclick=()=>show('main');
+$('salesBack').onclick=()=>show('main');
 
-function routeOf(m,p){return m==='продажа'?p+' → покупатель':m==='перемещение'?'Склад → '+p:m==='приход'?'поставщик → Склад':'покупатель → '+p}
-function renderCtx(){$('ctxIcon').textContent=ICON[mode];$('ctxMode').textContent=mode[0].toUpperCase()+mode.slice(1);
-  $('ctxRoute').textContent=routeOf(mode,place);
+/* ---------- маршрут и контекст ---------- */
+function routeOf(){
+  if(kind==='продажа')return place+' → покупатель';
+  if(kind==='возврат')return 'покупатель → '+place;
+  if(kind==='приход')return 'поставщик → Склад';
+  if(kind==='перемещение')return moveFrom+' → '+moveTo;
+  if(kind==='списание')return place+' → списание ('+reason+')';
+  return (dir==='minus'?place+' → корректировка':'корректировка → '+place);
+}
+function renderCtx(){
+  const k=KINDS[kind];
+  $('ctxIcon').textContent=k.icon;$('ctxMode').textContent=k.label;$('ctxRoute').textContent=routeOf();
   $('ctxBtn').classList.toggle('locked',!!shopLock);$('ctxChev').textContent=shopLock?'🔒':'›';
-  $('placeBlock').classList.toggle('hidden',mode==='приход')}
-$('ctxBtn').onclick=()=>{if(shopLock)return;syncCtxChips();openSheet('ctxSheet')};
-function syncCtxChips(){document.querySelectorAll('#modeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===mode));
-  document.querySelectorAll('#placeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.p===place));renderCtx()}
-$('modeChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;mode=c.dataset.m;syncCtxChips();buzz(15)};
-$('placeChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;place=c.dataset.p;syncCtxChips();buzz(15)};
-$('ctxDone').onclick=closeSheets;
+  $('roleLine').textContent=shopLock?place:'администратор · все магазины';
+}
+function applyLock(){
+  const locked=!!shopLock;
+  $('genFromSetup').classList.toggle('hidden',locked);
+  $('genFromSettings').classList.toggle('hidden',locked);
+  $('adminRow').classList.toggle('hidden',locked);
+  $('sheetBtn').classList.toggle('hidden',locked||!cfg.sheet);
+  if(locked&&['перемещение','приход','списание','корректировка'].includes(kind))kind='продажа';
+}
+$('ctxBtn').onclick=()=>{if(shopLock){toast('Режим зафиксирован для '+place);return}buildCtxSheet();openSheet('ctxSheet')};
 
+function chipHtml(list,active,attr){return list.map(v=>'<button class="chip'+(v===active?' on':'')+'" data-'+attr+'="'+esc(v)+'">'+esc(cap(v))+'</button>').join('')}
+function buildCtxSheet(){
+  $('modeChips').innerHTML=Object.keys(KINDS).map(k=>'<button class="chip'+(k===kind?' on':'')+'" data-k="'+k+'">'+KINDS[k].icon+' '+KINDS[k].label+'</button>').join('');
+  $('placeChips').innerHTML=chipHtml(SHOPS,place,'p');
+  $('fromChips').innerHTML=chipHtml(PLACES,moveFrom,'f');
+  $('toChips').innerHTML=chipHtml(PLACES,moveTo,'t');
+  $('reasonChips').innerHTML=chipHtml(REASONS,reason,'r');
+  document.querySelectorAll('#dirChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.d===dir));
+  syncCtxBlocks();
+}
+function syncCtxBlocks(){
+  $('placeBlock').classList.toggle('hidden',!['продажа','возврат','списание','корректировка'].includes(kind));
+  $('moveBlock').classList.toggle('hidden',kind!=='перемещение');
+  $('reasonBlock').classList.toggle('hidden',kind!=='списание');
+  $('dirBlock').classList.toggle('hidden',kind!=='корректировка');
+  const w=$('ctxWarn');
+  if(kind==='перемещение'&&moveFrom===moveTo){w.textContent='Откуда и куда совпадают — выбери разные места.';w.classList.remove('hidden')}
+  else w.classList.add('hidden');
+}
+$('modeChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;kind=c.dataset.k;buildCtxSheet();renderCtx();buzz(15)};
+$('placeChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;place=c.dataset.p;buildCtxSheet();renderCtx();buzz(15)};
+$('fromChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;moveFrom=c.dataset.f;buildCtxSheet();renderCtx();buzz(15)};
+$('toChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;moveTo=c.dataset.t;buildCtxSheet();renderCtx();buzz(15)};
+$('reasonChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;reason=c.dataset.r;buildCtxSheet();renderCtx();buzz(15)};
+$('dirChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;dir=c.dataset.d;buildCtxSheet();renderCtx();buzz(15)};
+$('ctxDone').onclick=()=>{
+  if(kind==='перемещение'&&moveFrom===moveTo){toast('Выбери разные места');return}
+  closeSheets();
+};
+
+/* ---------- сканер ---------- */
 async function startScanner(purpose){
   if(typeof Html5Qrcode==='undefined'){toast('Сканер не загрузился — обнови страницу при интернете');return}
   scanPurpose=purpose;torch=false;$('torchBtn').classList.remove('on');
@@ -420,14 +536,13 @@ async function stopScanner(){if(scanner){const s=scanner;scanner=null;try{await 
 $('scanCancel').onclick=stopScanner;
 $('torchBtn').onclick=async()=>{if(!scanner)return;torch=!torch;$('torchBtn').classList.toggle('on',torch);
   try{await scanner.applyVideoConstraints({advanced:[{torch:torch}]})}catch{torch=false;$('torchBtn').classList.remove('on');toast('Фонарь недоступен на этой камере')}};
-
 function onDecode(text){
   if(!scanner)return;
   const raw=clean(text);
   if(scanPurpose==='setup'){
     const c=parseConfig(raw);
     if(c&&c.url&&c.token){stopScanner();sScan();buzz(50);applyConfig(c)}
-    else{lastRaw=raw;stopScanner();sErr();buzz([60,50,60]);showRaw(raw,c)}
+    else{stopScanner();sErr();buzz([60,50,60]);showRaw(raw,c)}
   }else{stopScanner();sScan();buzz(50);openConfirm(raw)}
 }
 $('setupScanBtn').onclick=()=>startScanner('setup');
@@ -438,57 +553,129 @@ function showRaw(raw,c){
   $('rawText').textContent=raw||'(пусто)';
   let why;
   if(!raw)why='Код пустой.';
-  else if(/^https?:\/\/[^ ]*github\.io/i.test(raw)&&!/url=/i.test(raw))why='Это ссылка на страницу приложения, а не QR настройки: в ней нет адреса скрипта и пароля. Похоже, генератор обрезал строку на символе «#». Создай код кнопкой ниже — приложение соберёт его правильно.';
+  else if(/^https?:\/\/[^ ]*github\.io/i.test(raw)&&!/url=/i.test(raw))why='Это ссылка на страницу приложения, а не QR настройки: в ней нет адреса скрипта и пароля. Создай код кнопкой ниже.';
   else if(/script\.google\.com/i.test(raw)&&!c)why='Похоже на адрес скрипта, но не хватает пароля. Нужен формат SKLAD|адрес|пароль|магазин.';
   else if(c&&c.url&&!c.token)why='Адрес есть, пароля нет. Проверь, что при генерации заполнен SECRET.';
-  else if(/^[A-ZА-Я0-9\-\.]+$/i.test(raw)&&raw.length<40)why='Это похоже на артикул товара.Such код сканируют на главном экране кнопкой «Сканировать товар».'.replace('Such ','Такой ');
-  else why='Формат не распознан. Нужна строка из четырёх частей, разделённых вертикальной чертой |.';
-  $('rawWhy').textContent=why;
-  openSheet('rawSheet');
+  else if(/^[A-ZА-Я0-9\-\.]+$/i.test(raw)&&raw.length<40)why='Это похоже на артикул товара. Такой код сканируют на главном экране кнопкой «Сканировать товар».';
+  else why='Формат не распознан. Нужна строка из частей, разделённых вертикальной чертой |.';
+  $('rawWhy').textContent=why;openSheet('rawSheet');
 }
 $('rawClose').onclick=closeSheets;
 $('rawRetry').onclick=()=>{closeSheets();startScanner('setup')};
 $('rawGen').onclick=()=>{closeSheets();openGen()};
 
-function openConfirm(sku){pendingSku=sku;qty=1;$('qVal').textContent=1;
-  $('cfSku').textContent=sku;$('cfSub').textContent=mode[0].toUpperCase()+mode.slice(1)+' · '+place;
-  $('cfRoute').innerHTML='<b>'+esc(routeOf(mode,place))+'</b>';openSheet('confirmSheet')}
+/* ---------- подтверждение ---------- */
+function openConfirm(sku){
+  pendingSku=sku;pendingInfo=null;qty=1;$('qVal').textContent=1;
+  $('cfTitle').textContent=KINDS[kind].label;
+  $('cfSku').textContent=sku;
+  $('cfSub').textContent=shopLock?place:'Администратор';
+  $('cfName').textContent='';$('cfStock').innerHTML='';
+  $('cfRoute').innerHTML='<b>'+esc(routeOf())+'</b>';
+  $('cfErr').classList.add('hidden');$('cfOk').disabled=false;
+  openSheet('confirmSheet');
+  enrich(sku);
+}
+async function enrich(sku){
+  if(!navigator.onLine){$('cfName').textContent='Офлайн — название и остаток недоступны';return}
+  $('cfName').textContent='Проверяю артикул…';
+  const j=await api({action:'info',sku:sku},8000);
+  if(pendingSku!==sku)return;
+  if(!j){$('cfName').textContent='Не удалось проверить — можно подтвердить';return}
+  if(!j.ok){
+    $('cfName').textContent='';
+    $('cfErr').textContent='⛔ '+j.error+'. Операция не будет записана — проверь наклейку или добавь артикул в справочник.';
+    $('cfErr').classList.remove('hidden');$('cfOk').disabled=true;sErr();return;
+  }
+  pendingInfo=j;
+  $('cfName').textContent=j.name||'Без названия';
+  const src=(kind==='перемещение')?moveFrom:place;
+  const have=(kind==='приход')?(j.stock&&j.stock['Склад']):(j.stock&&j.stock[src]);
+  let html='';
+  if(have!=null){
+    const cls=have<=0?'zero':(have<3?'low':'');
+    html+='<span class="sbadge '+cls+'">'+esc(src)+': '+have+' шт</span>';
+  }
+  if(j.price)html+='<span class="sbadge">'+esc(j.price)+' ₽</span>';
+  $('cfStock').innerHTML=html;
+  if(kind==='продажа'&&have!=null&&have<=0){
+    $('cfErr').textContent='В '+src+' нулевой остаток. Онлайн-продажа будет отклонена сервером.';
+    $('cfErr').classList.remove('hidden');
+  }
+}
 $('qMinus').onclick=()=>{if(qty>1){qty--;$('qVal').textContent=qty;buzz(12)}};
 $('qPlus').onclick=()=>{qty++;$('qVal').textContent=qty;buzz(12)};
 $('cfCancel').onclick=()=>{closeSheets();pendingSku=null};
 $('cfOk').onclick=()=>{
   if(!pendingSku)return;
-  const m=mode,p=place;
-  const op={id:uid(),type:m,sku:pendingSku,qty,
-    from:m==='продажа'?p:m==='перемещение'?'Склад':m==='приход'?'поставщик':'покупатель',
-    to:m==='продажа'?'покупатель':m==='перемещение'?p:m==='приход'?'Склад':p,
-    who:(m==='продажа'||m==='возврат')?p:'админ',time:new Date().toISOString(),
-    offline:!navigator.onLine,status:'queued',attempts:0,createdAt:Date.now()};
+  const op=buildOp(pendingSku,qty);
   ops.unshift(op);saveOps();closeSheets();pendingSku=null;
-  sOk();buzz([20,40,20]);toast('Принято: '+op.sku+' ×'+op.qty);updateNet();flush()};
+  sOk();buzz([20,40,20]);toast('Принято: '+op.sku+' ×'+op.qty);updateNet();flush();
+};
+function buildOp(sku,q){
+  let type=kind,from,to,comment='';
+  if(kind==='продажа'){from=place;to='покупатель'}
+  else if(kind==='возврат'){from='покупатель';to=place}
+  else if(kind==='приход'){from='поставщик';to='Склад'}
+  else if(kind==='перемещение'){from=moveFrom;to=moveTo}
+  else if(kind==='списание'){type='корректировка';from=place;to='корректировка';comment='списание: '+reason}
+  else{type='корректировка';comment='инвентаризация: '+(dir==='minus'?'недостача':'излишек');
+    if(dir==='minus'){from=place;to='корректировка'}else{from='корректировка';to=place}}
+  return{id:uid(),kind:kind,type:type,sku:sku,qty:q,from:from,to:to,comment:comment,
+    who:shopLock?place:'админ',time:new Date().toISOString(),offline:!navigator.onLine,
+    status:'queued',attempts:0,createdAt:Date.now()};
+}
 
-function saveOps(){ops=ops.slice(0,300);save(LS.ops,ops)}
+/* ---------- очередь ---------- */
+function saveOps(){
+  if(ops.length>300){
+    const pending=[],rest=[];
+    ops.forEach(o=>(['queued','sending','failed'].includes(o.status)?pending:rest).push(o));
+    ops=pending.concat(rest.slice(0,Math.max(0,300-pending.length)));
+  }
+  save(LS.ops,ops);
+}
+async function api(payload,ms){
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),ms||20000);
+  try{const r=await fetch(cfg.url,{method:'POST',signal:ctrl.signal,body:JSON.stringify(Object.assign({token:cfg.token},payload))});
+    return await r.json()}catch(e){return null}finally{clearTimeout(t)}
+}
+function nextOp(){
+  let best=null;
+  ops.forEach(o=>{
+    const ready=o.status==='queued'||(o.status==='failed'&&(o.attempts||0)<3&&navigator.onLine);
+    if(ready&&(!best||o.createdAt<best.createdAt))best=o;
+  });
+  return best;
+}
 async function flush(){
-  if(flushing||!cfg.url||!cfg.token)return;flushing=true;updateNet();
+  if(flushing||!cfg.url||!cfg.token)return;
+  flushing=true;updateNet();
   while(true){
-    const op=ops.find(o=>o.status==='queued'||(o.status==='failed'&&o.attempts<3&&navigator.onLine));
-    if(!op)break;
-    op.status='sending';saveOps();updateNet();if($('scr-journal').classList.contains('on'))renderJournal();
-    const t0=Date.now();
+    const op=nextOp();if(!op)break;
+    op.status='sending';saveOps();updateNet();
+    if($('scr-journal').classList.contains('on'))renderJournal();
+    const t0=Date.now(),ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
     try{
-      const res=await fetch(cfg.url,{method:'POST',body:JSON.stringify({token:cfg.token,op:{
-        id:op.id,type:op.type,sku:op.sku,qty:op.qty,from:op.from,to:op.to,who:op.who,time:op.time,offline:!!op.offline}})});
+      const res=await fetch(cfg.url,{method:'POST',signal:ctrl.signal,body:JSON.stringify({token:cfg.token,op:{
+        id:op.id,type:op.type,sku:op.sku,qty:op.qty,from:op.from,to:op.to,who:op.who,time:op.time,
+        offline:!!op.offline,comment:op.comment||''}})});
       const data=await res.json();op.ms=Date.now()-t0;
       if(data.ok){op.status='done';op.remaining=data.remaining;op.duplicate=!!data.duplicate;op.sentAt=Date.now();sOk()}
       else{op.status='rejected';op.error=data.error;sErr();buzz([60,40,60]);toast('Отклонено: '+data.error)}
-    }catch(e){op.status='failed';op.attempts=(op.attempts||0)+1;op.error='сеть: '+e.message}
-    saveOps();updateNet();if($('scr-journal').classList.contains('on'))renderJournal();
+    }catch(e){
+      op.status='failed';op.attempts=(op.attempts||0)+1;
+      op.error=(e.name==='AbortError'?'таймаут 20с':'сеть: '+e.message);
+    }finally{clearTimeout(timer)}
+    saveOps();updateNet();
+    if($('scr-journal').classList.contains('on'))renderJournal();
   }
-  flushing=false;updateNet()}
+  flushing=false;updateNet();
+}
 $('sendAll').onclick=()=>{ops.forEach(o=>{if(o.status==='failed'||o.status==='queued'){o.status='queued';o.attempts=0}});saveOps();renderJournal();flush();toast('Отправляю очередь')};
 $('clearDone').onclick=()=>{const snap=ops.slice();ops=ops.filter(o=>o.status!=='done');saveOps();renderJournal();updateNet();
   toast('Завершённые очищены','Вернуть',()=>{ops=snap;saveOps();renderJournal();updateNet()})};
-window.addEventListener('online',()=>{updateNet();toast('Сеть вернулась — отправляю');flush()});
+window.addEventListener('online',()=>{ops.forEach(o=>{if(o.status==='failed')o.attempts=0});saveOps();updateNet();toast('Сеть вернулась — отправляю');flush()});
 window.addEventListener('offline',()=>{updateNet();toast('Офлайн: операции копятся на устройстве')});
 function updateNet(){
   const pend=ops.filter(o=>['queued','sending','failed'].includes(o.status)).length;
@@ -496,126 +683,218 @@ function updateNet(){
   if(!navigator.onLine){dot.classList.add('off');$('netText').textContent='офлайн'+(pend?' · '+pend:'')}
   else if(flushing){dot.classList.add('busy');$('netText').textContent='отправка'}
   else{$('netText').textContent='онлайн'+(pend?' · '+pend:'')}
-  $('queueHint').textContent=pend?('В очереди '+pend+' оп. — отправятся автоматически'):'Все операции отправлены'}
+  $('queueHint').textContent=pend?('В очереди '+pend+' оп. — отправятся автоматически'):'Все операции отправлены';
+}
 
+/* ---------- журнал ---------- */
 $('filters').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;view=c.dataset.v;
   document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x===c));renderJournal()};
 $('sortBtn').onclick=()=>{sort=sort==='new'?'old':sort==='old'?'qty':'new';
   toast(sort==='new'?'Сначала новые':sort==='old'?'Сначала старые':'По количеству');renderJournal()};
-function jfiltered(){let r=ops.filter(o=>{
-    if(view==='sales'&&o.type!=='продажа')return false;
+function jfiltered(){
+  let r=ops.filter(o=>{
+    if(view==='sales'&&o.kind!=='продажа')return false;
     if(view==='pending'&&!['queued','sending','failed'].includes(o.status))return false;
     if(view==='errors'&&!['failed','rejected'].includes(o.status))return false;return true});
-  r.sort((a,b)=>sort==='old'?a.createdAt-b.createdAt:sort==='qty'?b.qty-a.qty:b.createdAt-a.createdAt);return r}
+  r.sort((a,b)=>sort==='old'?a.createdAt-b.createdAt:sort==='qty'?b.qty-a.qty:b.createdAt-a.createdAt);return r;
+}
 function renderJournal(){
   const r=jfiltered();$('jempty').classList.toggle('hidden',r.length>0);
   $('jlist').innerHTML=r.map(o=>{
+    const k=KINDS[o.kind]||KINDS[o.type]||KINDS.продажа;
     const sub=esc(o.from)+' → '+esc(o.to)+' · '+new Date(o.createdAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+(o.remaining!=null?' · ост. '+o.remaining:'');
-    return '<div class="op" data-id="'+o.id+'"><div class="oi" style="background:color-mix(in srgb,'+CLR[o.type]+' 16%,transparent);color:'+CLR[o.type]+'">'+ICON[o.type]+'</div>'+
+    return '<div class="op" data-id="'+esc(o.id)+'"><div class="oi" style="background:color-mix(in srgb,'+k.color+' 16%,transparent);color:'+k.color+'">'+k.icon+'</div>'+
       '<div class="ob"><div class="ot mono">'+esc(o.sku)+' <span style="color:var(--text-2)">×'+o.qty+'</span></div><div class="os">'+sub+'</div></div>'+
       '<span class="badge b-'+o.status+'">'+BADGE[o.status]+'</span></div>'}).join('');
-  document.querySelectorAll('.op').forEach(el=>el.onclick=()=>openDetail(el.dataset.id))}
-
+  document.querySelectorAll('#jlist .op').forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
+}
 function openDetail(id){
   const o=ops.find(x=>x.id===id);if(!o)return;
-  const rows=[['Тип',o.type],['Артикул',o.sku],['Количество',o.qty],['Откуда',o.from],['Куда',o.to],['Кто',o.who||'—'],
+  const k=KINDS[o.kind]||KINDS.продажа;
+  const rows=[['Операция',k.label],['Артикул',o.sku],['Количество',o.qty],['Откуда',o.from],['Куда',o.to],['Кто',o.who||'—'],
     ['Создано',new Date(o.createdAt).toLocaleString('ru-RU')],['ID',o.id]];
+  if(o.comment)rows.push(['Комментарий',o.comment]);
   if(o.remaining!=null)rows.push(['Остаток после',o.remaining]);
   if(o.ms)rows.push(['Ответ сервера',o.ms+' мс']);
   if(o.error)rows.push(['Ошибка',o.error]);
   if(o.offline)rows.push(['Создано офлайн','да']);
-  let h='<h3>'+ICON[o.type]+' '+esc(o.sku)+'</h3><div class="kv">'+rows.map(r=>'<span>'+esc(r[0])+'</span><b class="mono">'+esc(r[1])+'</b>').join('')+'</div><div class="row" style="margin-top:14px">';
-  if(o.status==='failed'||o.status==='queued')h+='<button class="btn btn-primary btn-sm" id="dRetry">🔁 Отправить</button>';
-  if(o.status==='done'&&o.type==='продажа'&&!o.returned)h+='<button class="btn btn-tonal btn-sm" id="dReturn">↩️ Вернуть</button>';
+  let h='<h3>'+k.icon+' '+esc(o.sku)+'</h3><div class="kv">'+rows.map(r=>'<span>'+esc(r[0])+'</span><b class="mono">'+esc(r[1])+'</b>').join('')+'</div><div class="row" style="margin-top:14px">';
+  if(o.status==='failed'||o.status==='queued'||o.status==='rejected')h+='<button class="btn btn-primary btn-sm" id="dRetry">🔁 Отправить</button>';
+  if(o.status==='done'&&o.kind==='продажа'&&!o.returned)h+='<button class="btn btn-tonal btn-sm" id="dReturn">↩️ Вернуть</button>';
   if(o.status!=='done'&&o.status!=='sending')h+='<button class="btn btn-danger btn-sm" id="dDel">🗑 Удалить</button>';
   h+='<button class="btn btn-outline btn-sm" id="dClose">Закрыть</button></div>';
   $('detailBody').innerHTML=h;openSheet('detailSheet');
   $('dClose').onclick=closeSheets;
-  if($('dRetry'))$('dRetry').onclick=()=>{o.status='queued';o.attempts=0;saveOps();renderJournal();closeSheets();flush()};
+  if($('dRetry'))$('dRetry').onclick=()=>{o.status='queued';o.attempts=0;o.error=null;saveOps();renderJournal();closeSheets();flush()};
   if($('dDel'))$('dDel').onclick=()=>{const snap=ops.slice();ops=ops.filter(x=>x.id!==id);saveOps();renderJournal();updateNet();closeSheets();
     toast('Удалено','Вернуть',()=>{ops=snap;saveOps();renderJournal();updateNet()})};
   if($('dReturn'))$('dReturn').onclick=()=>{
-    const rev={id:uid(),type:'возврат',sku:o.sku,qty:o.qty,from:'покупатель',to:o.from,who:o.who,
-      time:new Date().toISOString(),offline:!navigator.onLine,status:'queued',attempts:0,createdAt:Date.now()};
-    o.returned=true;ops.unshift(rev);saveOps();renderJournal();updateNet();closeSheets();sOk();toast('Возврат создан');flush()}}
+    const rev={id:uid(),kind:'возврат',type:'возврат',sku:o.sku,qty:o.qty,from:'покупатель',to:o.from,
+      who:o.who,comment:'возврат по '+o.id,time:new Date().toISOString(),offline:!navigator.onLine,
+      status:'queued',attempts:0,createdAt:Date.now()};
+    o.returned=true;ops.unshift(rev);saveOps();renderJournal();updateNet();closeSheets();sOk();toast('Возврат создан');flush()};
+}
 
+/* ---------- остатки (админ) ---------- */
+function renderStockFilters(){
+  $('stockFilters').innerHTML=['Все'].concat(PLACES).map(p=>'<button class="chip'+(p===stockPlace?' on':'')+'" data-p="'+esc(p)+'">'+esc(p)+'</button>').join('');
+  $('lowOnly').classList.toggle('on',lowOnly);
+}
+$('stockFilters').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;stockPlace=c.dataset.p;renderStockFilters();renderStock()};
+$('lowOnly').onclick=()=>{lowOnly=!lowOnly;renderStockFilters();renderStock()};
+$('stockRefresh').onclick=()=>loadCatalog();
+async function loadCatalog(){
+  if(!navigator.onLine){$('stockState').textContent='Офлайн — показаны сохранённые данные';return}
+  $('stockState').textContent='Загружаю…';
+  const j=await api({action:'catalog'},25000);
+  if(!j||!j.ok){$('stockState').textContent='⛔ Не удалось загрузить';sErr();return}
+  catalog={places:j.places,items:j.items,at:Date.now()};save(LS.cat,catalog);
+  $('stockState').textContent='Обновлено '+new Date(catalog.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  renderStock();sOk();
+}
+function renderStock(){
+  if(!catalog){$('stockList').innerHTML='';$('stockEmpty').classList.remove('hidden');return}
+  const places=stockPlace==='Все'?catalog.places:[stockPlace];
+  let items=catalog.items.filter(it=>{
+    if(!lowOnly)return true;
+    return places.some(p=>(it.stock[p]||0)<=0);
+  });
+  $('stockEmpty').classList.toggle('hidden',items.length>0);
+  if(catalog.at&&!$('stockState').textContent)$('stockState').textContent='Сохранено '+new Date(catalog.at).toLocaleString('ru-RU');
+  $('stockList').innerHTML=items.map(it=>{
+    const badges=places.map(p=>{
+      const v=it.stock[p]||0;const cls=v<=0?'zero':(v<3?'low':'');
+      return '<span class="sbadge '+cls+'">'+esc(p)+': '+v+'</span>';
+    }).join('');
+    return '<div class="srow"><div class="sb"><div class="st">'+esc(it.name||it.sku)+'</div>'+
+      '<div class="ss mono">'+esc(it.sku)+'</div><div class="stock-line" style="margin:6px 0 0">'+badges+'</div></div></div>';
+  }).join('');
+}
+
+/* ---------- продажи сети (админ) ---------- */
+function renderSalesFilters(){
+  const places=['Все'].concat((sales&&sales.places)||SHOPS);
+  $('salesFilters').innerHTML=places.map(p=>'<button class="chip'+(p===salesPlace?' on':'')+'" data-p="'+esc(p)+'">'+esc(p)+'</button>').join('');
+}
+$('salesFilters').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;salesPlace=c.dataset.p;renderSalesFilters();renderSales()};
+$('salesRefresh').onclick=()=>loadSales();
+async function loadSales(){
+  if(!navigator.onLine){$('salesState').textContent='Офлайн — показаны сохранённые данные';return}
+  $('salesState').textContent='Загружаю…';
+  const j=await api({action:'sales',limit:800},25000);
+  if(!j||!j.ok){$('salesState').textContent='⛔ Не удалось загрузить';sErr();return}
+  sales={rows:j.rows,places:SHOPS,at:Date.now()};save(LS.sal,sales);
+  $('salesState').textContent='Обновлено '+new Date(sales.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  renderSalesFilters();renderSales();sOk();
+}
+function renderSales(){
+  if(!sales){$('salesList').innerHTML='';$('salesEmpty').classList.remove('hidden');$('sumCount').textContent='0';$('sumQty').textContent='0';return}
+  const rows=sales.rows.filter(r=>salesPlace==='Все'||r.place===salesPlace);
+  $('sumCount').textContent=rows.length;
+  $('sumQty').textContent=rows.reduce((s,r)=>s+(Number(r.qty)||0),0);
+  $('salesEmpty').classList.toggle('hidden',rows.length>0);
+  let html='',day='';
+  rows.forEach(r=>{
+    const d=new Date(r.happened||r.recorded);
+    const label=d.toLocaleDateString('ru-RU',{day:'2-digit',month:'long'});
+    if(label!==day){day=label;html+='<div class="daysep">'+esc(label)+'</div>'}
+    html+='<div class="srow"><div class="sb"><div class="st mono">'+esc(r.sku)+'</div>'+
+      '<div class="ss">'+esc(r.place)+' · '+esc(r.who||'—')+' · '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'</div></div>'+
+      '<div class="sq">×'+esc(r.qty)+'</div></div>';
+  });
+  $('salesList').innerHTML=html;
+}
+
+/* ---------- настройки ---------- */
 function renderSettings(){
   const ok=!!(cfg.url&&cfg.token);
   $('setCard').classList.toggle('bad',!ok);$('setIcon').textContent=ok?'✓':'!';
   $('setConn').textContent=ok?'Подключено':'Не подключено';
   $('setShop').textContent=shopLock?place:'Администратор · все магазины';
-  $('setUrl').textContent=cfg.url||'—'}
+  $('setUrl').textContent=cfg.url||'—';
+  $('buildLine').textContent='Сборка '+BUILD+' · операций в журнале: '+ops.length;
+  $('sheetBtn').classList.toggle('hidden',!!shopLock||!cfg.sheet);
+}
+$('sheetBtn').onclick=()=>{if(cfg.sheet)window.open(cfg.sheet,'_blank','noopener')};
 $('testBtn').onclick=async()=>{
   if(!cfg.url){$('testLine').textContent='Нет адреса';return}
   $('testLine').textContent='Проверяю…';$('testLine').style.color='var(--text-2)';
   const t0=Date.now();
-  try{const r=await fetch(cfg.url);const j=await r.json();
-    if(j.ok){$('testLine').textContent='✅ Скрипт на связи · '+(Date.now()-t0)+' мс';$('testLine').style.color='var(--success)';sOk()}
+  try{const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),15000);
+    const r=await fetch(cfg.url,{signal:ctrl.signal});const j=await r.json();clearTimeout(t);
+    if(j.ok){$('testLine').textContent='✅ Скрипт на связи · '+(Date.now()-t0)+' мс · v'+(j.version||'?');$('testLine').style.color='var(--success)';sOk()}
     else{$('testLine').textContent='⛔ '+JSON.stringify(j);$('testLine').style.color='var(--danger)'}
-  }catch(e){$('testLine').textContent='⛔ Нет связи: '+e.message;$('testLine').style.color='var(--danger)';sErr()}};
+  }catch(e){$('testLine').textContent='⛔ Нет связи: '+(e.name==='AbortError'?'таймаут':e.message);$('testLine').style.color='var(--danger)';sErr()}};
 $('resetBtn').onclick=()=>openSheet('resetSheet');
 $('resetNo').onclick=closeSheets;
-$('resetYes').onclick=()=>{cfg={url:'',token:''};save(LS.cfg,cfg);shopLock=null;closeSheets();show('setup');toast('Подключение сброшено')};
+$('resetYes').onclick=()=>{cfg={url:'',token:'',shop:'0',sheet:''};save(LS.cfg,cfg);shopLock=null;kind='продажа';
+  applyLock();closeSheets();show('setup');toast('Подключение сброшено')};
 
+/* ---------- конфиг и QR ---------- */
 function parseConfig(text){
-  let t=clean(text);
-  if(!t)return null;
+  let t=clean(text);if(!t)return null;
   const pipe=t.split('|').map(clean);
-  if(/^sklad$/i.test(pipe[0])&&pipe.length>=3)return{url:pipe[1],token:pipe[2],shop:pipe[3]||'0'};
-  if(pipe.length>=3&&/^https?:\/\//i.test(pipe[0]))return{url:pipe[0],token:pipe[1],shop:pipe[2]||'0'};
+  if(/^sklad$/i.test(pipe[0])&&pipe.length>=3)return{url:pipe[1],token:pipe[2],shop:pipe[3]||'0',sheet:pipe[4]||''};
+  if(pipe.length>=3&&/^https?:\/\//i.test(pipe[0]))return{url:pipe[0],token:pipe[1],shop:pipe[2]||'0',sheet:pipe[3]&&/^https?:/.test(pipe[3])?pipe[3]:''};
   const semi=t.split(/[;\n\r]+/).map(clean).filter(Boolean);
-  if(semi.length>=3&&/^sklad$/i.test(semi[0]))return{url:semi[1],token:semi[2],shop:semi[3]||'0'};
-  if(semi.length>=3&&/^https?:\/\//i.test(semi[0]))return{url:semi[0],token:semi[1],shop:semi[2]||'0'};
-  if(t.startsWith('{')){try{const j=JSON.parse(t);const u=j.url||j.exec||j.u;if(u)return{url:u,token:j.token||j.secret||j.t||'',shop:String(j.shop??j.s??'0')}}catch{}}
-  const grab=(src)=>{const p=new URLSearchParams(src);
-    const url=p.get('url')||p.get('exec')||p.get('u');
-    if(url)return{url,token:p.get('token')||p.get('secret')||p.get('t')||'',shop:p.get('shop')||p.get('s')||'0'};return null};
-  try{const u=new URL(t);
-    const a=grab(u.search);if(a)return a;
-    if(u.hash.length>1){const b=grab(u.hash.slice(1));if(b)return b}
-  }catch{}
+  if(semi.length>=3&&/^sklad$/i.test(semi[0]))return{url:semi[1],token:semi[2],shop:semi[3]||'0',sheet:semi[4]||''};
+  if(t.startsWith('{')){try{const j=JSON.parse(t);const u=j.url||j.exec||j.u;
+    if(u)return{url:u,token:j.token||j.secret||j.t||'',shop:String(j.shop??j.s??'0'),sheet:j.sheet||''}}catch{}}
+  const grab=src=>{const p=new URLSearchParams(src);const url=p.get('url')||p.get('exec')||p.get('u');
+    if(url)return{url,token:p.get('token')||p.get('secret')||p.get('t')||'',shop:p.get('shop')||p.get('s')||'0',sheet:p.get('sheet')||''};return null};
+  try{const u=new URL(t);const a=grab(u.search);if(a)return a;
+    if(u.hash.length>1){const b=grab(u.hash.slice(1));if(b)return b}}catch{}
   if(/url=|exec=|token=/i.test(t)){const b=grab(t.replace(/^[^?]*\?/,'').replace(/^#/,''));if(b)return b}
   const m=t.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/exec/i);
-  if(m)return{url:m[0],token:'',shop:'0'};
-  return null}
-
+  if(m)return{url:m[0],token:'',shop:'0',sheet:''};
+  return null;
+}
 function applyConfig(c){
-  cfg={url:clean(c.url),token:clean(c.token||'')};save(LS.cfg,cfg);
   const s=String(c.shop||'0');
-  if(['1','2','3','4'].includes(s)){shopLock=+s;place=SHOPS[+s-1];mode='продажа'}else{shopLock=null}
-  gen={url:cfg.url,token:cfg.token,shop:s};save(LS.gen,gen);
-  renderCtx();updateNet();show('main');sOk();buzz(40);toast('Подключено ✅');flush()}
-
+  cfg={url:clean(c.url),token:clean(c.token||''),shop:s,sheet:clean(c.sheet||'')};save(LS.cfg,cfg);
+  if(['1','2','3','4'].includes(s)){shopLock=+s;place=SHOPS[+shopLock-1];kind='продажа'}else{shopLock=null}
+  if(!shopLock){gen={url:cfg.url,token:cfg.token,shop:s,sheet:cfg.sheet};save(LS.gen,gen)}
+  else{gen={url:'',token:'',shop:'0',sheet:''};save(LS.gen,gen)}
+  applyLock();renderCtx();updateNet();show('main');sOk();buzz(40);toast('Подключено ✅');flush();
+}
 function openGen(){
+  if(shopLock){toast('Создавать QR настройки может только администратор');return}
   $('genUrl').value=gen.url||cfg.url||'';$('genToken').value=gen.token||cfg.token||'';
-  $('genShop').value=gen.shop||(shopLock?String(shopLock):'0');
-  $('genQr').classList.add('hidden');$('genStr').classList.add('hidden');$('genActions').classList.add('hidden');$('genWarn').classList.add('hidden');
-  openSheet('genSheet')}
+  $('genShop').value=gen.shop||'0';$('genSheetUrl').value=gen.sheet||cfg.sheet||'';
+  $('genQr').classList.add('hidden');$('genStr').classList.add('hidden');
+  $('genActions').classList.add('hidden');$('genWarn').classList.add('hidden');
+  openSheet('genSheet');
+}
 $('genFromSetup').onclick=openGen;
 $('genFromSettings').onclick=openGen;
 $('genClose').onclick=closeSheets;
 $('genMake').onclick=()=>{
-  const url=clean($('genUrl').value),token=clean($('genToken').value),shop=$('genShop').value;
+  const url=clean($('genUrl').value),token=clean($('genToken').value),shop=$('genShop').value,sheet=clean($('genSheetUrl').value);
   const warn=$('genWarn');
   if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(url)){
     warn.textContent='Адрес должен быть ссылкой веб-приложения Apps Script и заканчиваться на /exec';warn.classList.remove('hidden');sErr();return}
   if(!token){warn.textContent='Заполни пароль SECRET — тот же, что в скрипте.';warn.classList.remove('hidden');sErr();return}
-  if(/[|\s#&=]/.test(token)){warn.textContent='Пароль не должен содержать пробелы и символы | # & = — только латиница, цифры, дефис, подчёркивание.';warn.classList.remove('hidden');sErr();return}
+  if(/[|\s#&=]/.test(token)){warn.textContent='Пароль: только латиница, цифры, дефис, подчёркивание.';warn.classList.remove('hidden');sErr();return}
+  if(sheet&&!/^https:\/\/docs\.google\.com\/spreadsheets\//i.test(sheet)){
+    warn.textContent='Ссылка на таблицу должна начинаться с https://docs.google.com/spreadsheets/';warn.classList.remove('hidden');sErr();return}
   warn.classList.add('hidden');
-  gen={url,token,shop};save(LS.gen,gen);
-  const str='SKLAD|'+url+'|'+token+'|'+shop;
+  gen={url,token,shop,sheet};save(LS.gen,gen);
+  const str='SKLAD|'+url+'|'+token+'|'+shop+(shop==='0'&&sheet?'|'+sheet:'');
   $('genStr').textContent=str;$('genStr').classList.remove('hidden');$('genActions').classList.remove('hidden');
   const box=$('genQr');box.classList.remove('hidden');
-  if(typeof qrcode==='undefined'){box.innerHTML='<div style="color:#221B10;font-size:13px;text-align:center;padding:20px">Библиотека QR не загрузилась.<br>Скопируй строку ниже и вставь в любой генератор QR.</div>'}
+  if(typeof qrcode==='undefined'){box.innerHTML='<div style="color:#221B10;font-size:13px;text-align:center;padding:20px">Библиотека QR не загрузилась.<br>Скопируй строку ниже в любой генератор QR.</div>'}
   else{try{const qr=qrcode(0,'M');qr.addData(str);qr.make();
     box.innerHTML=qr.createSvgTag({cellSize:6,margin:4,scalable:true});
-    const svg=box.querySelector('svg');if(svg){svg.removeAttribute('width');svg.removeAttribute('height')}}catch(e){box.innerHTML='<div style="color:#221B10;padding:20px">Не удалось построить QR: строка слишком длинная.</div>'}}
-  sOk();buzz(30)};
+    const svg=box.querySelector('svg');if(svg){svg.removeAttribute('width');svg.removeAttribute('height')}}
+    catch(e){box.innerHTML='<div style="color:#221B10;padding:20px">Строка слишком длинная для QR. Убери ссылку на таблицу.</div>'}}
+  sOk();buzz(30);
+};
 $('genCopy').onclick=async()=>{const s=$('genStr').textContent;
   try{await navigator.clipboard.writeText(s);toast('Строка скопирована')}
   catch{const r=document.createRange();r.selectNodeContents($('genStr'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast('Выделено — скопируй вручную')}};
 $('genApply').onclick=()=>{const c=parseConfig($('genStr').textContent);if(c&&c.url&&c.token){closeSheets();applyConfig(c)}};
 
+/* ---------- листы / тосты ---------- */
 function openSheet(id){$('scrim').classList.add('on');$(id).classList.add('on')}
 function closeSheets(){$('scrim').classList.remove('on');document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))}
 $('scrim').onclick=closeSheets;
@@ -623,69 +902,59 @@ function toast(msg,action,fn){const el=document.createElement('div');el.classNam
   if(action){const b=document.createElement('button');b.textContent=action;b.onclick=()=>{fn&&fn();el.remove()};el.appendChild(b)}
   $('toasts').appendChild(el);setTimeout(()=>el.remove(),action?6000:3200)}
 
+/* ---------- инициализация ---------- */
 (function init(){
   applySet();
+  let stuck=0;
+  ops.forEach(o=>{if(o.status==='sending'){o.status='queued';stuck++}});
+  if(stuck){saveOps();toast('Восстановлено незавершённых: '+stuck)}
+  if(['1','2','3','4'].includes(String(cfg.shop))){shopLock=+cfg.shop;place=SHOPS[+shopLock-1];kind='продажа'}
   const q=new URLSearchParams(location.search);
   const shop=q.get('shop');
-  if(['1','2','3','4'].includes(shop)){shopLock=+shop;place=SHOPS[+shop-1];mode='продажа'}
+  if(['1','2','3','4'].includes(shop)){shopLock=+shop;place=SHOPS[+shop-1];kind='продажа';cfg.shop=shop;save(LS.cfg,cfg)}
   const link=parseConfig(location.href);
-  if(link&&link.url&&link.token){cfg={url:clean(link.url),token:clean(link.token)};save(LS.cfg,cfg);
-    const s=String(link.shop||'0');if(['1','2','3','4'].includes(s)){shopLock=+s;place=SHOPS[+s-1];mode='продажа'}}
-  if(location.hash||q.get('url')||q.get('token'))history.replaceState(null,'',location.pathname+(shopLock?'?shop='+shopLock:''));
-  renderCtx();updateNet();
-  show(cfg.url&&cfg.token?'main':'setup');
+  if(link&&link.url&&link.token){applyConfig(link)}
+  if(location.hash||q.get('url')||q.get('token'))history.replaceState(null,'',location.pathname);
+  if(!shopLock){
+    const m=q.get('mode');
+    if(m==='sale')kind='продажа';
+    if(m==='in')kind='приход';
+  }
+  applyLock();renderCtx();updateNet();
+  if(!(cfg.url&&cfg.token))show('setup');
+  else if(!shopLock&&q.get('view')==='journal')show('journal');
+  else show('main');
   if(cfg.url&&cfg.token)flush();
 })();
 </script>
-<!-- ===== PWA: установка как отдельное приложение ===== -->
+
 <script>
 (function(){
-  // Уже запущено как установленное приложение?
-  var standalone = matchMedia('(display-mode: standalone)').matches
-    || matchMedia('(display-mode: window-controls-overlay)').matches
-    || navigator.standalone === true;
-  if(standalone) document.documentElement.classList.add('standalone');
-
-  var deferred = null, btn = null;
-  function getBtn(){ return document.getElementById('installBtn') }
-
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault(); deferred = e;
-    btn = getBtn(); if(btn){ btn.classList.remove('hidden');
-      btn.onclick = function(){
-        deferred.prompt();
-        deferred.userChoice.then(function(r){
-          if(r && r.outcome === 'accepted') toast('Устанавливаем… после установки откроется отдельное окно');
-          deferred = null; btn.classList.add('hidden');
-        });
-      };
-    }
+  var standalone=matchMedia('(display-mode: standalone)').matches
+    ||matchMedia('(display-mode: window-controls-overlay)').matches
+    ||navigator.standalone===true;
+  if(standalone)document.documentElement.classList.add('standalone');
+  var deferred=null;
+  function btn(){return document.getElementById('installBtn')}
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;var b=btn();
+    if(b){b.classList.remove('hidden');b.onclick=function(){
+      deferred.prompt();deferred.userChoice.then(function(){deferred=null;b.classList.add('hidden')});}}
   });
-  window.addEventListener('appinstalled', function(){
+  window.addEventListener('appinstalled',function(){
     document.documentElement.classList.add('standalone');
-    toast('Приложение установлено — запускай его с рабочего стола / домашнего экрана');
+    toast('Приложение установлено — запускай с домашнего экрана');
   });
-
-  // Подсказка для iOS (там нет beforeinstallprompt)
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if(isIOS && !standalone){
-    btn = getBtn();
-    if(btn){ btn.classList.remove('hidden');
-      btn.onclick = function(){
-        toast('iOS: в Safari нажми «Поделиться» → «На экран Домой» — откроется как приложение', 'OK', function(){});
-      };
-    }
-  }
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(isIOS&&!standalone){var b=btn();
+    if(b){b.classList.remove('hidden');b.onclick=function(){
+      toast('iOS: «Поделиться» → «На экран Домой»','OK',function(){});}}}
 })();
 </script>
-
-<!-- Service Worker: офлайн-запуск установленного приложения -->
 <script>
-if('serviceWorker' in navigator && location.protocol === 'https:'){
-  addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}) });
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 }
 </script>
-
 </body>
 </html>
