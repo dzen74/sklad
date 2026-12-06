@@ -87,6 +87,30 @@ function updateRoute() {
 }
 updateRoute();
 
+// === Ссылка точки (?shop=N) и автонастройка из QR (#url=...&token=...) ===
+(function setupFromLink() {
+  const q = new URLSearchParams(location.search);
+  const shop = q.get('shop');
+  if (shop && ['1','2','3','4'].includes(shop)) {
+    const name = 'Магазин' + shop;
+    $('place').value = name;
+    $('mode').value = 'продажа';
+    localStorage.setItem('s_place', name);
+    localStorage.setItem('s_mode', 'продажа');
+    $('place').disabled = true;
+    $('mode').disabled = true;
+  }
+  if (location.hash.length > 1) {
+    const h = new URLSearchParams(location.hash.slice(1));
+    ['url','token'].forEach(k => {
+      const v = h.get(k);
+      if (v) { $(k).value = v; localStorage.setItem('s_' + k, v); }
+    });
+    history.replaceState(null, '', location.pathname + location.search); // стираем секрет из адресной строки
+  }
+  updateRoute();
+})();
+  
 function log(t) { $('log').textContent = new Date().toLocaleTimeString() + ' ' + t + '\n' + $('log').textContent; }
 function status(t, cls) { $('status').textContent = t; $('status').className = cls || ''; }
 
