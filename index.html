@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFBF5">
 <title>Склад · учёт</title>
+
+<!-- PWA: запуск отдельным окном без вкладок и адресной строки -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="application-name" content="Склад">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- iOS Safari: отдельное окно вместо страницы браузера -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Склад">
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
@@ -175,6 +186,9 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 .toast button{margin-left:auto;padding:7px 12px;border-radius:9px;border:none;background:var(--primary);color:var(--on-primary);font-weight:800;cursor:pointer;font-family:inherit}
 @keyframes toastin{from{opacity:0;transform:translateY(16px)}}
 .hidden{display:none!important}
+/* Режим установленного приложения: скрываем кнопку «Установить» */
+.standalone #installBtn{display:none}
+@media (display-mode:standalone){#installBtn{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -185,6 +199,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
     <div class="title">Склад<small>учёт · продажи · QR</small></div>
     <div class="grow"></div>
     <div class="netpill"><span class="dot" id="netDot"></span><span id="netText">онлайн</span></div>
+    <button class="iconbtn hidden" id="installBtn" title="Установить как приложение">⬇️</button>
     <button class="iconbtn" id="soundBtn">🔊</button>
     <button class="iconbtn" id="themeBtn">🌙</button>
   </div>
@@ -622,5 +637,55 @@ function toast(msg,action,fn){const el=document.createElement('div');el.classNam
   if(cfg.url&&cfg.token)flush();
 })();
 </script>
+<!-- ===== PWA: установка как отдельное приложение ===== -->
+<script>
+(function(){
+  // Уже запущено как установленное приложение?
+  var standalone = matchMedia('(display-mode: standalone)').matches
+    || matchMedia('(display-mode: window-controls-overlay)').matches
+    || navigator.standalone === true;
+  if(standalone) document.documentElement.classList.add('standalone');
+
+  var deferred = null, btn = null;
+  function getBtn(){ return document.getElementById('installBtn') }
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e;
+    btn = getBtn(); if(btn){ btn.classList.remove('hidden');
+      btn.onclick = function(){
+        deferred.prompt();
+        deferred.userChoice.then(function(r){
+          if(r && r.outcome === 'accepted') toast('Устанавливаем… после установки откроется отдельное окно');
+          deferred = null; btn.classList.add('hidden');
+        });
+      };
+    }
+  });
+  window.addEventListener('appinstalled', function(){
+    document.documentElement.classList.add('standalone');
+    toast('Приложение установлено — запускай его с рабочего стола / домашнего экрана');
+  });
+
+  // Подсказка для iOS (там нет beforeinstallprompt)
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if(isIOS && !standalone){
+    btn = getBtn();
+    if(btn){ btn.classList.remove('hidden');
+      btn.onclick = function(){
+        toast('iOS: в Safari нажми «Поделиться» → «На экран Домой» — откроется как приложение', 'OK', function(){});
+      };
+    }
+  }
+})();
+</script>
+
+<!-- Service Worker: офлайн-запуск установленного приложения -->
+<script>
+if('serviceWorker' in navigator && location.protocol === 'https:'){
+  addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}) });
+}
+</script>
+
 </body>
 </html>
