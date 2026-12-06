@@ -1,6 +1,6 @@
 /* Service Worker «Склад · учёт».
    Меняй VERSION при обновлении иконок/библиотек: v2 -> v3 ... */
-const VERSION = 'sklad-v2';
+const VERSION = 'sklad-v2.1';
 const LOCAL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/maskable.svg',
