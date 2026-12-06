@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#FFFBF5">
 <title>Склад · учёт</title>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
 :root{
   --primary:#E8930C; --primary-press:#C97C06; --on-primary:#241703;
@@ -40,34 +41,29 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  background:var(--bg);color:var(--text);
-  background-image:radial-gradient(120% 80% at 50% -10%,var(--surface-2),transparent 70%);
-  transition:background .3s,color .3s;
-}
-::-webkit-scrollbar{width:9px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);
+  background-image:radial-gradient(120% 80% at 50% -10%,var(--surface-2),transparent 70%);transition:background .3s,color .3s}
+::-webkit-scrollbar{width:9px;height:9px}
 ::-webkit-scrollbar-track{background:var(--surface-2)}
 ::-webkit-scrollbar-thumb{background:var(--outline-strong);border-radius:8px;border:2px solid var(--surface-2)}
 ::-webkit-scrollbar-thumb:hover{background:var(--primary)}
 *{scrollbar-width:thin;scrollbar-color:var(--outline-strong) var(--surface-2)}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;
-  padding:0 16px calc(20px + env(safe-area-inset-bottom))}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
-  padding:14px 0 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
+.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:14px 0 12px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
 .mark{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
   background:linear-gradient(140deg,var(--primary),var(--primary-press));box-shadow:var(--shadow-1)}
-.title{font-weight:800;font-size:16px;letter-spacing:.02em;line-height:1.1}
-.title small{display:block;font-weight:500;font-size:11px;color:var(--text-2);letter-spacing:.04em}
+.title{font-weight:800;font-size:16px;line-height:1.1}
+.title small{display:block;font-weight:500;font-size:11px;color:var(--text-2)}
 .grow{flex:1}
-.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--outline);background:var(--surface);
-  color:var(--text);display:grid;place-items:center;font-size:18px;cursor:pointer;box-shadow:var(--shadow-1);transition:.15s}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--outline);background:var(--surface);color:var(--text);
+  display:grid;place-items:center;font-size:18px;cursor:pointer;box-shadow:var(--shadow-1);transition:.15s;flex:0 0 auto}
 .iconbtn:active{transform:scale(.94)}
 .netpill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;
   background:var(--surface);border:1px solid var(--outline);box-shadow:var(--shadow-1);white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--success)}
-.dot.off{background:var(--danger)} .dot.busy{background:var(--warn);animation:blink 1s infinite}
+.dot.off{background:var(--danger)}.dot.busy{background:var(--warn);animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.3}}
 .screen{display:none;flex:1;flex-direction:column;animation:fade .28s both}
 .screen.on{display:flex}
@@ -84,103 +80,98 @@ body{
 .btn-big{width:100%;min-height:132px;font-size:21px;border-radius:var(--r-lg);flex-direction:column;gap:12px}
 .btn-big .ic{font-size:40px;line-height:1}
 .btn-mid{width:100%;padding:17px;font-size:16px}
+.btn-sm{padding:12px;font-size:14px}
 .row{display:flex;gap:12px}.row>*{flex:1}
 .hint{font-size:13px;color:var(--text-2);line-height:1.55;text-align:center}
-.context{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;margin:6px 0 16px;
-  background:var(--surface);border:1px solid var(--outline);border-radius:var(--r-md);box-shadow:var(--shadow-1);
-  cursor:pointer;font-family:inherit;color:var(--text);text-align:left;transition:.15s}
+.linkbtn{background:none;border:none;color:var(--info);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;padding:10px;text-decoration:underline}
+.context{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;margin:6px 0 16px;background:var(--surface);
+  border:1px solid var(--outline);border-radius:var(--r-md);box-shadow:var(--shadow-1);cursor:pointer;font-family:inherit;color:var(--text);text-align:left}
 .context:active{transform:scale(.99)}
 .context.locked{cursor:default}
-.context .ci{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;
-  background:var(--primary-container);color:var(--on-primary-container);flex:0 0 auto}
+.context .ci{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--primary-container);color:var(--on-primary-container);flex:0 0 auto}
 .context .ct{flex:1;min-width:0}
 .context .ct b{display:block;font-size:15px}
 .context .ct span{font-size:12px;color:var(--text-2)}
 .context .chev{color:var(--text-3);font-size:18px}
 .spacer{flex:1}
-/* setup */
-.setup-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:20px 0}
-.setup-logo{width:88px;height:88px;border-radius:30px;display:grid;place-items:center;
-  background:linear-gradient(140deg,var(--primary),var(--primary-press));box-shadow:var(--shadow-3)}
+.setup-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:20px 0}
+.setup-logo{width:88px;height:88px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(140deg,var(--primary),var(--primary-press));box-shadow:var(--shadow-3)}
 .setup-h{font-size:24px;font-weight:800;margin:0}
 .setup-p{font-size:14px;color:var(--text-2);margin:0;max-width:300px;line-height:1.6}
-/* scanner overlay */
 .scanner{position:fixed;inset:0;z-index:80;background:#000;display:none;flex-direction:column}
 .scanner.on{display:flex}
-.scan-top{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;color:#fff}
+.scan-top{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;color:#fff}
 .scan-top .st{flex:1;font-weight:700;font-size:16px}
-.scan-cancel{padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-weight:700;cursor:pointer;font-family:inherit}
+.scan-btn{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+.scan-btn.on{background:var(--primary);color:var(--on-primary);border-color:transparent}
 .scan-body{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
 #reader{width:100%;max-width:520px}
 #reader video{width:100%!important;object-fit:cover}
-.frame{position:absolute;width:min(72vw,300px);aspect-ratio:1;pointer-events:none}
+.frame{position:absolute;width:min(74vw,320px);aspect-ratio:1;pointer-events:none}
 .frame i{position:absolute;width:30px;height:30px;border:3px solid var(--primary)}
 .frame .a{top:0;left:0;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
 .frame .b{top:0;right:0;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
 .frame .c{bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 8px}
 .frame .d{bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 8px 0}
-.laser{position:absolute;left:6px;right:6px;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);
-  box-shadow:0 0 12px var(--primary);animation:sweep 2s ease-in-out infinite}
+.laser{position:absolute;left:6px;right:6px;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);box-shadow:0 0 12px var(--primary);animation:sweep 2s ease-in-out infinite}
 @keyframes sweep{0%,100%{top:8%}50%{top:90%}}
 .scan-hint{color:rgba(255,255,255,.75);font-size:13px;text-align:center;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
-/* sheets */
 .scrim{position:fixed;inset:0;z-index:60;background:rgba(20,15,5,.5);opacity:0;pointer-events:none;transition:.25s}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;max-width:480px;margin:0 auto;max-height:86vh;overflow:auto;
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;max-width:480px;margin:0 auto;max-height:88vh;overflow:auto;
   background:var(--surface);border-radius:28px 28px 0 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom));
   transform:translateY(105%);transition:.3s cubic-bezier(.2,.9,.25,1);box-shadow:var(--shadow-3)}
 .sheet.on{transform:translateY(0)}
 .grab{width:40px;height:4px;border-radius:4px;background:var(--outline-strong);margin:4px auto 16px}
 .sheet h3{margin:0 0 4px;font-size:19px}
-.sheet .sub{font-size:13px;color:var(--text-2);margin:0 0 16px}
+.sheet .sub{font-size:13px;color:var(--text-2);margin:0 0 14px;line-height:1.5}
 .sku-big{font-size:24px;font-weight:800;word-break:break-all;margin:6px 0}
-.route-line{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-2);margin:8px 0 4px}
+.route-line{font-size:14px;color:var(--text-2);margin:8px 0 4px}
 .route-line b{color:var(--text)}
 .qty{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0}
-.qty button{width:60px;height:60px;border-radius:20px;border:1px solid var(--outline-strong);background:var(--surface-2);
-  color:var(--text);font-size:28px;cursor:pointer;transition:.12s}
+.qty button{width:60px;height:60px;border-radius:20px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font-size:28px;cursor:pointer}
 .qty button:active{transform:scale(.92);background:var(--primary-container)}
 .qty span{font-size:36px;font-weight:800;min-width:56px;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.chip{padding:11px 16px;border-radius:999px;border:1px solid var(--outline-strong);background:var(--surface-2);
-  color:var(--text-2);font-weight:700;font-size:14px;cursor:pointer;transition:.15s;font-family:inherit}
+.chip{padding:11px 16px;border-radius:999px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text-2);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
 .chip.on{background:var(--primary);color:var(--on-primary);border-color:transparent}
 .chip:active{transform:scale(.95)}
 .field-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin:16px 0 6px}
-/* settings */
-.status-card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:var(--r-md);
-  background:var(--success-bg);border:1px solid color-mix(in srgb,var(--success) 25%,transparent);margin-bottom:16px}
+input,select{font-size:16px;color:var(--text);background:var(--surface-2);border:1px solid var(--outline-strong);border-radius:var(--r-sm);padding:14px;width:100%;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 22%,transparent)}
+.status-card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:var(--r-md);background:var(--success-bg);
+  border:1px solid color-mix(in srgb,var(--success) 25%,transparent);margin-bottom:16px}
+.status-card.bad{background:var(--danger-bg);border-color:color-mix(in srgb,var(--danger) 25%,transparent)}
 .status-card .si{width:44px;height:44px;border-radius:14px;background:var(--success);color:#fff;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.status-card.bad .si{background:var(--danger)}
 .status-card b{display:block;font-size:16px}
 .status-card span{font-size:13px;color:var(--text-2)}
-.readout{font-size:12px;color:var(--text-2);background:var(--surface-2);border:1px solid var(--outline);
-  border-radius:var(--r-sm);padding:12px;margin:10px 0;word-break:break-all;line-height:1.5}
+.readout{font-size:12px;color:var(--text-2);background:var(--surface-2);border:1px solid var(--outline);border-radius:var(--r-sm);padding:12px;margin:10px 0;word-break:break-all;line-height:1.5;user-select:all}
 .testline{font-size:13px;font-weight:600;padding:10px 0;min-height:20px}
-/* journal */
 .jbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .jbar h2{margin:0;font-size:20px;flex:1}
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
 .filters .chip{white-space:nowrap;padding:9px 14px;font-size:13px}
 .jlist{display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;padding:2px}
-.op{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--r-md);background:var(--surface);
-  border:1px solid var(--outline);box-shadow:var(--shadow-1);cursor:pointer;transition:.15s;animation:fade .25s both}
+.op{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--outline);box-shadow:var(--shadow-1);cursor:pointer;animation:fade .25s both}
 .op:active{transform:scale(.99)}
 .op .oi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;flex:0 0 auto}
 .op .ob{flex:1;min-width:0}
 .op .ot{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .op .os{font-size:12px;color:var(--text-2);margin-top:3px}
-.badge{font-size:10px;font-weight:800;letter-spacing:.04em;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.badge{font-size:10px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap}
 .b-done{background:var(--success-bg);color:var(--success)}
 .b-queued,.b-sending{background:var(--warn-bg);color:var(--warn)}
 .b-failed,.b-rejected{background:var(--danger-bg);color:var(--danger)}
 .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--text-3);text-align:center;padding:40px 20px}
-.empty svg{opacity:.6}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px;margin:14px 0}
-.kv span{color:var(--text-2)} .kv b{font-weight:700;word-break:break-all}
+.kv span{color:var(--text-2)}.kv b{font-weight:700;word-break:break-all}
+.qrbox{background:#fff;border-radius:var(--r-md);padding:16px;display:grid;place-items:center;margin:14px 0;border:1px solid var(--outline)}
+.qrbox svg{width:100%;max-width:280px;height:auto;display:block}
+.warnbox{font-size:13px;line-height:1.55;padding:12px 14px;border-radius:var(--r-sm);background:var(--warn-bg);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);margin:12px 0}
 .toasts{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:95;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;width:calc(100% - 32px);max-width:440px;
-  padding:14px 16px;border-radius:var(--r-md);background:var(--text);color:var(--bg);font-size:14px;font-weight:600;
-  box-shadow:var(--shadow-3);animation:toastin .28s both}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;width:calc(100% - 32px);max-width:440px;padding:14px 16px;border-radius:var(--r-md);
+  background:var(--text);color:var(--bg);font-size:14px;font-weight:600;box-shadow:var(--shadow-3);animation:toastin .28s both}
 .toast button{margin-left:auto;padding:7px 12px;border-radius:9px;border:none;background:var(--primary);color:var(--on-primary);font-weight:800;cursor:pointer;font-family:inherit}
 @keyframes toastin{from{opacity:0;transform:translateY(16px)}}
 .hidden{display:none!important}
@@ -194,33 +185,27 @@ body{
     <div class="title">Склад<small>учёт · продажи · QR</small></div>
     <div class="grow"></div>
     <div class="netpill"><span class="dot" id="netDot"></span><span id="netText">онлайн</span></div>
-    <button class="iconbtn" id="soundBtn" title="Звук">🔊</button>
-    <button class="iconbtn" id="themeBtn" title="Тема">🌙</button>
+    <button class="iconbtn" id="soundBtn">🔊</button>
+    <button class="iconbtn" id="themeBtn">🌙</button>
   </div>
 
-  <!-- ПЕРВЫЙ ЗАПУСК -->
   <section class="screen" id="scr-setup">
     <div class="setup-wrap">
       <div class="setup-logo"><svg width="46" height="46" viewBox="0 0 24 24" fill="none"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z" stroke="#241703" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 8l9 5 9-5M12 13v8" stroke="#241703" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="#241703"/><rect x="15.5" y="4.5" width="1.6" height="1.6" fill="#FFB74D"/><rect x="18" y="4.5" width="1.6" height="1.6" fill="#FFB74D"/><rect x="15.5" y="7" width="1.6" height="1.6" fill="#FFB74D"/></svg></div>
       <h1 class="setup-h">Подключение</h1>
-      <p class="setup-p">Отсканируй QR-код настройки, чтобы привязать это устройство к таблице и магазину.</p>
-      <button class="btn btn-primary btn-big" id="setupScanBtn" style="max-width:340px">
-        <span class="ic">📷</span>Сканировать QR настройки
-      </button>
-      <p class="hint">Код выдаёт администратор.<br>Формат: <span class="mono">SKLAD|адрес|пароль|магазин</span></p>
+      <p class="setup-p">Отсканируй QR-код настройки, чтобы привязать устройство к таблице и магазину.</p>
+      <button class="btn btn-primary btn-big" id="setupScanBtn" style="max-width:340px"><span class="ic">📷</span>Сканировать QR настройки</button>
+      <button class="linkbtn" id="genFromSetup">Я администратор — создать QR настройки</button>
     </div>
   </section>
 
-  <!-- ГЛАВНЫЙ -->
   <section class="screen" id="scr-main">
     <button class="context" id="ctxBtn">
       <span class="ci" id="ctxIcon">🛒</span>
       <span class="ct"><b id="ctxMode">Продажа</b><span id="ctxRoute">Магазин1 → покупатель</span></span>
       <span class="chev" id="ctxChev">›</span>
     </button>
-    <button class="btn btn-primary btn-big" id="productScanBtn">
-      <span class="ic">📷</span>Сканировать товар
-    </button>
+    <button class="btn btn-primary btn-big" id="productScanBtn"><span class="ic">📷</span>Сканировать товар</button>
     <div class="spacer"></div>
     <div class="row" style="margin-top:16px">
       <button class="btn btn-tonal btn-mid" id="goSettings">⚙️ Настройки</button>
@@ -229,27 +214,23 @@ body{
     <p class="hint" id="queueHint" style="margin-top:14px"></p>
   </section>
 
-  <!-- НАСТРОЙКИ -->
   <section class="screen" id="scr-settings">
     <div class="jbar"><h2>Настройки</h2><button class="iconbtn" id="settingsBack">←</button></div>
     <div class="card">
-      <div class="status-card">
-        <span class="si">✓</span>
-        <div><b id="setConn">Подключено</b><span id="setShop">Магазин1</span></div>
-      </div>
-      <div class="field-label">Адрес таблицы</div>
+      <div class="status-card" id="setCard"><span class="si" id="setIcon">✓</span><div><b id="setConn">Подключено</b><span id="setShop">Магазин1</span></div></div>
+      <div class="field-label">Адрес скрипта</div>
       <div class="readout mono" id="setUrl">—</div>
       <div class="testline" id="testLine"></div>
       <button class="btn btn-tonal btn-mid" id="testBtn" style="margin-bottom:12px">📡 Проверить связь</button>
       <button class="btn btn-primary btn-mid" id="rescanBtn" style="margin-bottom:12px">📷 Сканировать новый QR</button>
+      <button class="btn btn-outline btn-mid" id="genFromSettings" style="margin-bottom:12px">🔳 Создать QR настройки</button>
       <button class="btn btn-danger btn-mid" id="resetBtn">Сбросить подключение</button>
     </div>
     <p class="hint" style="margin-top:16px">Пароль и адрес хранятся только на этом устройстве.</p>
   </section>
 
-  <!-- ЖУРНАЛ -->
   <section class="screen" id="scr-journal">
-    <div class="jbar"><h2>Журнал</h2><button class="iconbtn" id="sortBtn" title="Сортировка">⇅</button><button class="iconbtn" id="journalBack">←</button></div>
+    <div class="jbar"><h2>Журнал</h2><button class="iconbtn" id="sortBtn">⇅</button><button class="iconbtn" id="journalBack">←</button></div>
     <div class="filters" id="filters">
       <button class="chip on" data-v="all">Все</button>
       <button class="chip" data-v="sales">Продажи</button>
@@ -257,8 +238,8 @@ body{
       <button class="chip" data-v="errors">Ошибки</button>
     </div>
     <div class="row" style="margin-bottom:12px">
-      <button class="btn btn-tonal btn-mid" id="sendAll" style="padding:13px;font-size:14px">🔁 Отправить все</button>
-      <button class="btn btn-outline btn-mid" id="clearDone" style="padding:13px;font-size:14px">🧹 Очистить</button>
+      <button class="btn btn-tonal btn-sm" id="sendAll">🔁 Отправить все</button>
+      <button class="btn btn-outline btn-sm" id="clearDone">🧹 Очистить</button>
     </div>
     <div class="jlist" id="jlist"></div>
     <div class="empty hidden" id="jempty">
@@ -268,11 +249,11 @@ body{
   </section>
 </div>
 
-<!-- СКАНЕР -->
 <div class="scanner" id="scanner">
   <div class="scan-top">
     <span class="st" id="scanTitle">Сканирование</span>
-    <button class="scan-cancel" id="scanCancel">Отмена</button>
+    <button class="scan-btn" id="torchBtn">🔦</button>
+    <button class="scan-btn" id="scanCancel">Отмена</button>
   </div>
   <div class="scan-body">
     <div id="reader"></div>
@@ -281,53 +262,77 @@ body{
   <div class="scan-hint" id="scanHint">Наведи камеру на QR-код</div>
 </div>
 
-<!-- ПОДТВЕРЖДЕНИЕ -->
 <div class="scrim" id="scrim"></div>
+
 <div class="sheet" id="confirmSheet">
-  <div class="grab"></div>
-  <h3>Подтверждение</h3>
-  <p class="sub" id="cfSub">Продажа · Магазин1</p>
+  <div class="grab"></div><h3>Подтверждение</h3><p class="sub" id="cfSub"></p>
   <div class="sku-big mono" id="cfSku"></div>
   <div class="route-line" id="cfRoute"></div>
   <div class="qty"><button id="qMinus">−</button><span id="qVal">1</span><button id="qPlus">+</button></div>
   <div class="row"><button class="btn btn-outline btn-mid" id="cfCancel">Отмена</button><button class="btn btn-primary btn-mid" id="cfOk">Подтвердить</button></div>
 </div>
 
-<!-- ВЫБОР ОПЕРАЦИИ -->
 <div class="sheet" id="ctxSheet">
-  <div class="grab"></div>
-  <h3>Тип операции</h3>
-  <p class="sub">Что будем сканировать</p>
+  <div class="grab"></div><h3>Тип операции</h3><p class="sub">Что будем сканировать</p>
   <div class="chips" id="modeChips">
     <button class="chip" data-m="продажа">🛒 Продажа</button>
     <button class="chip" data-m="перемещение">🚚 Перемещение</button>
     <button class="chip" data-m="приход">📥 Приход</button>
     <button class="chip" data-m="возврат">↩️ Возврат</button>
   </div>
-  <div id="placeBlock">
-    <div class="field-label">Магазин</div>
+  <div id="placeBlock"><div class="field-label">Магазин</div>
     <div class="chips" id="placeChips">
-      <button class="chip" data-p="Магазин1">Магазин1</button>
-      <button class="chip" data-p="Магазин2">Магазин2</button>
-      <button class="chip" data-p="Магазин3">Магазин3</button>
-      <button class="chip" data-p="Магазин4">Магазин4</button>
-    </div>
-  </div>
+      <button class="chip" data-p="Магазин1">Магазин1</button><button class="chip" data-p="Магазин2">Магазин2</button>
+      <button class="chip" data-p="Магазин3">Магазин3</button><button class="chip" data-p="Магазин4">Магазин4</button>
+    </div></div>
   <button class="btn btn-primary btn-mid" id="ctxDone" style="margin-top:18px">Готово</button>
 </div>
 
-<!-- ДЕТАЛИ -->
-<div class="sheet" id="detailSheet">
-  <div class="grab"></div>
-  <div id="detailBody"></div>
+<div class="sheet" id="detailSheet"><div class="grab"></div><div id="detailBody"></div></div>
+
+<div class="sheet" id="resetSheet">
+  <div class="grab"></div><h3>Сбросить подключение?</h3>
+  <p class="sub">Устройство вернётся к экрану первого запуска. Журнал сохранится.</p>
+  <div class="row"><button class="btn btn-outline btn-mid" id="resetNo">Отмена</button><button class="btn btn-danger btn-mid" id="resetYes">Сбросить</button></div>
 </div>
 
-<!-- ПОДТВЕРЖДЕНИЕ СБРОСА -->
-<div class="sheet" id="resetSheet">
-  <div class="grab"></div>
-  <h3>Сбросить подключение?</h3>
-  <p class="sub">Устройство вернётся к экрану первого запуска. Журнал операций сохранится.</p>
-  <div class="row"><button class="btn btn-outline btn-mid" id="resetNo">Отмена</button><button class="btn btn-danger btn-mid" id="resetYes">Сбросить</button></div>
+<div class="sheet" id="rawSheet">
+  <div class="grab"></div><h3>Код прочитан, но не подходит</h3>
+  <p class="sub">Вот что реально зашито в этом QR. Сравни с форматом настройки.</p>
+  <div class="field-label">Содержимое кода</div>
+  <div class="readout mono" id="rawText"></div>
+  <div class="warnbox" id="rawWhy"></div>
+  <div class="field-label">Правильный формат</div>
+  <div class="readout mono">SKLAD|https://script.google.com/macros/s/…/exec|пароль|1</div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn btn-outline btn-mid" id="rawClose">Закрыть</button>
+    <button class="btn btn-primary btn-mid" id="rawGen">Создать QR</button>
+  </div>
+  <button class="btn btn-tonal btn-mid" id="rawRetry" style="margin-top:12px">📷 Сканировать снова</button>
+</div>
+
+<div class="sheet" id="genSheet">
+  <div class="grab"></div><h3>Создать QR настройки</h3>
+  <p class="sub">Заполни один раз на устройстве администратора, покажи код продавцу — он отсканирует его в приложении.</p>
+  <div class="field-label">Адрес скрипта (/exec)</div>
+  <input id="genUrl" class="mono" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
+  <div class="field-label">Пароль SECRET</div>
+  <input id="genToken" class="mono" placeholder="латиница-цифры-дефис" autocomplete="off" spellcheck="false">
+  <div class="field-label">Куда привязать</div>
+  <select id="genShop">
+    <option value="0">Администратор · все режимы</option>
+    <option value="1">Магазин1</option><option value="2">Магазин2</option>
+    <option value="3">Магазин3</option><option value="4">Магазин4</option>
+  </select>
+  <div class="warnbox hidden" id="genWarn"></div>
+  <button class="btn btn-primary btn-mid" id="genMake" style="margin-top:14px">Показать QR</button>
+  <div class="qrbox hidden" id="genQr"></div>
+  <div class="readout mono hidden" id="genStr"></div>
+  <div class="row hidden" id="genActions" style="margin-top:12px">
+    <button class="btn btn-outline btn-mid" id="genCopy">Скопировать строку</button>
+    <button class="btn btn-tonal btn-mid" id="genApply">Применить здесь</button>
+  </div>
+  <button class="btn btn-outline btn-mid" id="genClose" style="margin-top:12px">Закрыть</button>
 </div>
 
 <div class="toasts" id="toasts"></div>
@@ -335,22 +340,23 @@ body{
 <script>
 const $=id=>document.getElementById(id);
 const SHOPS=['Магазин1','Магазин2','Магазин3','Магазин4'];
-const LS={cfg:'sklad.cfg.v3',ops:'sklad.ops.v3',set:'sklad.set.v3'};
+const LS={cfg:'sklad.cfg.v4',ops:'sklad.ops.v4',set:'sklad.set.v4',gen:'sklad.gen.v4'};
 const ICON={продажа:'🛒',перемещение:'🚚',приход:'📥',возврат:'↩️'};
 const CLR={продажа:'var(--primary)',перемещение:'var(--cyan)',приход:'var(--success)',возврат:'var(--magenta)'};
 const BADGE={done:'записано',queued:'в очереди',sending:'отправка',failed:'сеть',rejected:'отклонено'};
 let cfg=load(LS.cfg,{url:'',token:''});
 let ops=load(LS.ops,[]);
 let set=load(LS.set,{sound:true,haptic:true,theme:'light'});
+let gen=load(LS.gen,{url:'',token:'',shop:'0'});
 let mode='продажа',place='Магазин1',shopLock=null,qty=1,pendingSku=null;
-let scanner=null,scanPurpose=null,flushing=false,view='all',sort='new',audio=null;
+let scanner=null,scanPurpose=null,torch=false,flushing=false,view='all',sort='new',audio=null,lastRaw='';
 
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function uid(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function clean(s){return String(s??'').replace(/[\u200B-\u200D\uFEFF\u00A0]/g,'').trim()}
 
-/* звук */
 function beep(f,d,type,g){if(!set.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();
   const o=audio.createOscillator(),ga=audio.createGain();o.type=type||'sine';o.frequency.value=f;ga.gain.value=g||.14;
   o.connect(ga);ga.connect(audio.destination);ga.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
@@ -360,14 +366,12 @@ const sOk=()=>{beep(660,.1);setTimeout(()=>beep(990,.13),90)};
 const sErr=()=>beep(170,.28,'sawtooth',.13);
 function buzz(p){if(set.haptic&&navigator.vibrate)navigator.vibrate(p)}
 
-/* тема / звук */
 function applySet(){document.documentElement.dataset.theme=set.theme;
   $('soundBtn').textContent=set.sound?'🔊':'🔇';$('themeBtn').textContent=set.theme==='dark'?'☀️':'🌙';
   document.querySelector('meta[name=theme-color]').content=set.theme==='dark'?'#14110B':'#FFFBF5';save(LS.set,set)}
 $('soundBtn').onclick=()=>{set.sound=!set.sound;applySet();if(set.sound)sOk()};
 $('themeBtn').onclick=()=>{set.theme=set.theme==='dark'?'light':'dark';applySet()};
 
-/* экраны */
 function show(name){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $('scr-'+name).classList.add('on');if(name==='journal')renderJournal();if(name==='settings')renderSettings();window.scrollTo(0,0)}
 $('goSettings').onclick=()=>show('settings');
@@ -375,48 +379,62 @@ $('goJournal').onclick=()=>show('journal');
 $('settingsBack').onclick=()=>show('main');
 $('journalBack').onclick=()=>show('main');
 
-/* контекст операции */
 function routeOf(m,p){return m==='продажа'?p+' → покупатель':m==='перемещение'?'Склад → '+p:m==='приход'?'поставщик → Склад':'покупатель → '+p}
 function renderCtx(){$('ctxIcon').textContent=ICON[mode];$('ctxMode').textContent=mode[0].toUpperCase()+mode.slice(1);
   $('ctxRoute').textContent=routeOf(mode,place);
-  const locked=!!shopLock;$('ctxBtn').classList.toggle('locked',locked);$('ctxChev').textContent=locked?'🔒':'›';
+  $('ctxBtn').classList.toggle('locked',!!shopLock);$('ctxChev').textContent=shopLock?'🔒':'›';
   $('placeBlock').classList.toggle('hidden',mode==='приход')}
 $('ctxBtn').onclick=()=>{if(shopLock)return;syncCtxChips();openSheet('ctxSheet')};
 function syncCtxChips(){document.querySelectorAll('#modeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===mode));
   document.querySelectorAll('#placeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.p===place));renderCtx()}
 $('modeChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;mode=c.dataset.m;syncCtxChips();buzz(15)};
 $('placeChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;place=c.dataset.p;syncCtxChips();buzz(15)};
-$('ctxDone').onclick=()=>{closeSheets();save(LS.cfg,cfg)};
+$('ctxDone').onclick=closeSheets;
 
-/* сканер */
 async function startScanner(purpose){
-  if(typeof Html5Qrcode==='undefined'){toast('Сканер не загрузился. Проверь интернет и обнови страницу.');return}
-  scanPurpose=purpose;
+  if(typeof Html5Qrcode==='undefined'){toast('Сканер не загрузился — обнови страницу при интернете');return}
+  scanPurpose=purpose;torch=false;$('torchBtn').classList.remove('on');
   $('scanTitle').textContent=purpose==='setup'?'QR настройки':'Сканирование товара';
-  $('scanHint').textContent=purpose==='setup'?'Наведи на QR-код настройки от администратора':'Наведи камеру на QR-код товара';
+  $('scanHint').textContent=purpose==='setup'?'Наведи на QR настройки от администратора':'Наведи камеру на QR-код товара';
   $('scanner').classList.add('on');
   scanner=new Html5Qrcode('reader');
-  try{await scanner.start({facingMode:'environment'},{fps:10,qrbox:(vw,vh)=>{const s=Math.floor(Math.min(vw,vh)*.72);return{width:s,height:s}}},onDecode,()=>{})}
-  catch(e){await stopScanner();toast('Камера не открылась: разреши доступ в браузере');sErr()}
+  try{await scanner.start({facingMode:'environment'},{fps:10,qrbox:(vw,vh)=>{const s=Math.floor(Math.min(vw,vh)*.74);return{width:s,height:s}}},onDecode,()=>{})}
+  catch(e){await stopScanner();sErr();toast('Камера не открылась — разреши доступ в браузере')}
 }
 async function stopScanner(){if(scanner){const s=scanner;scanner=null;try{await s.stop()}catch{}try{s.clear()}catch{}}$('scanner').classList.remove('on')}
 $('scanCancel').onclick=stopScanner;
+$('torchBtn').onclick=async()=>{if(!scanner)return;torch=!torch;$('torchBtn').classList.toggle('on',torch);
+  try{await scanner.applyVideoConstraints({advanced:[{torch:torch}]})}catch{torch=false;$('torchBtn').classList.remove('on');toast('Фонарь недоступен на этой камере')}};
+
 function onDecode(text){
   if(!scanner)return;
-  const t=String(text).trim();
+  const raw=clean(text);
   if(scanPurpose==='setup'){
-    const c=parseConfig(t);
-    if(c&&c.url&&c.token){stopScanner();applyConfig(c);sScan();buzz(50)}
-    else{toast('Это не QR настройки');sErr()}
-  }else{
-    stopScanner();sScan();buzz(50);openConfirm(t);
-  }
+    const c=parseConfig(raw);
+    if(c&&c.url&&c.token){stopScanner();sScan();buzz(50);applyConfig(c)}
+    else{lastRaw=raw;stopScanner();sErr();buzz([60,50,60]);showRaw(raw,c)}
+  }else{stopScanner();sScan();buzz(50);openConfirm(raw)}
 }
 $('setupScanBtn').onclick=()=>startScanner('setup');
 $('rescanBtn').onclick=()=>startScanner('setup');
 $('productScanBtn').onclick=()=>{if(!cfg.url||!cfg.token){show('setup');return}startScanner('product')};
 
-/* подтверждение товара */
+function showRaw(raw,c){
+  $('rawText').textContent=raw||'(пусто)';
+  let why;
+  if(!raw)why='Код пустой.';
+  else if(/^https?:\/\/[^ ]*github\.io/i.test(raw)&&!/url=/i.test(raw))why='Это ссылка на страницу приложения, а не QR настройки: в ней нет адреса скрипта и пароля. Похоже, генератор обрезал строку на символе «#». Создай код кнопкой ниже — приложение соберёт его правильно.';
+  else if(/script\.google\.com/i.test(raw)&&!c)why='Похоже на адрес скрипта, но не хватает пароля. Нужен формат SKLAD|адрес|пароль|магазин.';
+  else if(c&&c.url&&!c.token)why='Адрес есть, пароля нет. Проверь, что при генерации заполнен SECRET.';
+  else if(/^[A-ZА-Я0-9\-\.]+$/i.test(raw)&&raw.length<40)why='Это похоже на артикул товара.Such код сканируют на главном экране кнопкой «Сканировать товар».'.replace('Such ','Такой ');
+  else why='Формат не распознан. Нужна строка из четырёх частей, разделённых вертикальной чертой |.';
+  $('rawWhy').textContent=why;
+  openSheet('rawSheet');
+}
+$('rawClose').onclick=closeSheets;
+$('rawRetry').onclick=()=>{closeSheets();startScanner('setup')};
+$('rawGen').onclick=()=>{closeSheets();openGen()};
+
 function openConfirm(sku){pendingSku=sku;qty=1;$('qVal').textContent=1;
   $('cfSku').textContent=sku;$('cfSub').textContent=mode[0].toUpperCase()+mode.slice(1)+' · '+place;
   $('cfRoute').innerHTML='<b>'+esc(routeOf(mode,place))+'</b>';openSheet('confirmSheet')}
@@ -434,7 +452,6 @@ $('cfOk').onclick=()=>{
   ops.unshift(op);saveOps();closeSheets();pendingSku=null;
   sOk();buzz([20,40,20]);toast('Принято: '+op.sku+' ×'+op.qty);updateNet();flush()};
 
-/* очередь */
 function saveOps(){ops=ops.slice(0,300);save(LS.ops,ops)}
 async function flush(){
   if(flushing||!cfg.url||!cfg.token)return;flushing=true;updateNet();
@@ -466,7 +483,6 @@ function updateNet(){
   else{$('netText').textContent='онлайн'+(pend?' · '+pend:'')}
   $('queueHint').textContent=pend?('В очереди '+pend+' оп. — отправятся автоматически'):'Все операции отправлены'}
 
-/* журнал */
 $('filters').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;view=c.dataset.v;
   document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x===c));renderJournal()};
 $('sortBtn').onclick=()=>{sort=sort==='new'?'old':sort==='old'?'qty':'new';
@@ -485,7 +501,6 @@ function renderJournal(){
       '<span class="badge b-'+o.status+'">'+BADGE[o.status]+'</span></div>'}).join('');
   document.querySelectorAll('.op').forEach(el=>el.onclick=()=>openDetail(el.dataset.id))}
 
-/* детали */
 function openDetail(id){
   const o=ops.find(x=>x.id===id);if(!o)return;
   const rows=[['Тип',o.type],['Артикул',o.sku],['Количество',o.qty],['Откуда',o.from],['Куда',o.to],['Кто',o.who||'—'],
@@ -495,10 +510,10 @@ function openDetail(id){
   if(o.error)rows.push(['Ошибка',o.error]);
   if(o.offline)rows.push(['Создано офлайн','да']);
   let h='<h3>'+ICON[o.type]+' '+esc(o.sku)+'</h3><div class="kv">'+rows.map(r=>'<span>'+esc(r[0])+'</span><b class="mono">'+esc(r[1])+'</b>').join('')+'</div><div class="row" style="margin-top:14px">';
-  if(o.status==='failed'||o.status==='queued')h+='<button class="btn btn-primary btn-mid" id="dRetry" style="padding:13px;font-size:14px">🔁 Отправить</button>';
-  if(o.status==='done'&&o.type==='продажа'&&!o.returned)h+='<button class="btn btn-tonal btn-mid" id="dReturn" style="padding:13px;font-size:14px">↩️ Вернуть</button>';
-  if(o.status!=='done'&&o.status!=='sending')h+='<button class="btn btn-danger btn-mid" id="dDel" style="padding:13px;font-size:14px">🗑 Удалить</button>';
-  h+='<button class="btn btn-outline btn-mid" id="dClose" style="padding:13px;font-size:14px">Закрыть</button></div>';
+  if(o.status==='failed'||o.status==='queued')h+='<button class="btn btn-primary btn-sm" id="dRetry">🔁 Отправить</button>';
+  if(o.status==='done'&&o.type==='продажа'&&!o.returned)h+='<button class="btn btn-tonal btn-sm" id="dReturn">↩️ Вернуть</button>';
+  if(o.status!=='done'&&o.status!=='sending')h+='<button class="btn btn-danger btn-sm" id="dDel">🗑 Удалить</button>';
+  h+='<button class="btn btn-outline btn-sm" id="dClose">Закрыть</button></div>';
   $('detailBody').innerHTML=h;openSheet('detailSheet');
   $('dClose').onclick=closeSheets;
   if($('dRetry'))$('dRetry').onclick=()=>{o.status='queued';o.attempts=0;saveOps();renderJournal();closeSheets();flush()};
@@ -509,11 +524,12 @@ function openDetail(id){
       time:new Date().toISOString(),offline:!navigator.onLine,status:'queued',attempts:0,createdAt:Date.now()};
     o.returned=true;ops.unshift(rev);saveOps();renderJournal();updateNet();closeSheets();sOk();toast('Возврат создан');flush()}}
 
-/* настройки */
 function renderSettings(){
-  $('setConn').textContent=cfg.url?'Подключено':'Не подключено';
+  const ok=!!(cfg.url&&cfg.token);
+  $('setCard').classList.toggle('bad',!ok);$('setIcon').textContent=ok?'✓':'!';
+  $('setConn').textContent=ok?'Подключено':'Не подключено';
   $('setShop').textContent=shopLock?place:'Администратор · все магазины';
-  try{$('setUrl').textContent=cfg.url?new URL(cfg.url).host+' · …'+cfg.url.slice(-12):'—'}catch{$('setUrl').textContent=cfg.url||'—'}}
+  $('setUrl').textContent=cfg.url||'—'}
 $('testBtn').onclick=async()=>{
   if(!cfg.url){$('testLine').textContent='Нет адреса';return}
   $('testLine').textContent='Проверяю…';$('testLine').style.color='var(--text-2)';
@@ -526,37 +542,80 @@ $('resetBtn').onclick=()=>openSheet('resetSheet');
 $('resetNo').onclick=closeSheets;
 $('resetYes').onclick=()=>{cfg={url:'',token:''};save(LS.cfg,cfg);shopLock=null;closeSheets();show('setup');toast('Подключение сброшено')};
 
-/* конфиг */
 function parseConfig(text){
-  text=String(text||'').trim();
-  if(/^SKLAD\|/i.test(text)){const p=text.split('|');return{url:p[1],token:p[2],shop:p[3]}}
-  if(text.startsWith('{')){try{const j=JSON.parse(text);if(j.url)return j}catch{}}
-  try{const u=new URL(text);const q=new URLSearchParams(u.search),h=new URLSearchParams(u.hash.slice(1));
-    const url=q.get('url')||h.get('url');if(url)return{url,token:q.get('token')||h.get('token'),shop:q.get('shop')||h.get('shop')}}catch{}
-  if(text.includes('url=')){const p=new URLSearchParams(text.replace(/^#/,''));if(p.get('url'))return{url:p.get('url'),token:p.get('token'),shop:p.get('shop')}}
+  let t=clean(text);
+  if(!t)return null;
+  const pipe=t.split('|').map(clean);
+  if(/^sklad$/i.test(pipe[0])&&pipe.length>=3)return{url:pipe[1],token:pipe[2],shop:pipe[3]||'0'};
+  if(pipe.length>=3&&/^https?:\/\//i.test(pipe[0]))return{url:pipe[0],token:pipe[1],shop:pipe[2]||'0'};
+  const semi=t.split(/[;\n\r]+/).map(clean).filter(Boolean);
+  if(semi.length>=3&&/^sklad$/i.test(semi[0]))return{url:semi[1],token:semi[2],shop:semi[3]||'0'};
+  if(semi.length>=3&&/^https?:\/\//i.test(semi[0]))return{url:semi[0],token:semi[1],shop:semi[2]||'0'};
+  if(t.startsWith('{')){try{const j=JSON.parse(t);const u=j.url||j.exec||j.u;if(u)return{url:u,token:j.token||j.secret||j.t||'',shop:String(j.shop??j.s??'0')}}catch{}}
+  const grab=(src)=>{const p=new URLSearchParams(src);
+    const url=p.get('url')||p.get('exec')||p.get('u');
+    if(url)return{url,token:p.get('token')||p.get('secret')||p.get('t')||'',shop:p.get('shop')||p.get('s')||'0'};return null};
+  try{const u=new URL(t);
+    const a=grab(u.search);if(a)return a;
+    if(u.hash.length>1){const b=grab(u.hash.slice(1));if(b)return b}
+  }catch{}
+  if(/url=|exec=|token=/i.test(t)){const b=grab(t.replace(/^[^?]*\?/,'').replace(/^#/,''));if(b)return b}
+  const m=t.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/exec/i);
+  if(m)return{url:m[0],token:'',shop:'0'};
   return null}
+
 function applyConfig(c){
-  cfg={url:String(c.url).trim(),token:String(c.token||'').trim()};save(LS.cfg,cfg);
+  cfg={url:clean(c.url),token:clean(c.token||'')};save(LS.cfg,cfg);
   const s=String(c.shop||'0');
   if(['1','2','3','4'].includes(s)){shopLock=+s;place=SHOPS[+s-1];mode='продажа'}else{shopLock=null}
+  gen={url:cfg.url,token:cfg.token,shop:s};save(LS.gen,gen);
   renderCtx();updateNet();show('main');sOk();buzz(40);toast('Подключено ✅');flush()}
 
-/* листы / тосты */
+function openGen(){
+  $('genUrl').value=gen.url||cfg.url||'';$('genToken').value=gen.token||cfg.token||'';
+  $('genShop').value=gen.shop||(shopLock?String(shopLock):'0');
+  $('genQr').classList.add('hidden');$('genStr').classList.add('hidden');$('genActions').classList.add('hidden');$('genWarn').classList.add('hidden');
+  openSheet('genSheet')}
+$('genFromSetup').onclick=openGen;
+$('genFromSettings').onclick=openGen;
+$('genClose').onclick=closeSheets;
+$('genMake').onclick=()=>{
+  const url=clean($('genUrl').value),token=clean($('genToken').value),shop=$('genShop').value;
+  const warn=$('genWarn');
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(url)){
+    warn.textContent='Адрес должен быть ссылкой веб-приложения Apps Script и заканчиваться на /exec';warn.classList.remove('hidden');sErr();return}
+  if(!token){warn.textContent='Заполни пароль SECRET — тот же, что в скрипте.';warn.classList.remove('hidden');sErr();return}
+  if(/[|\s#&=]/.test(token)){warn.textContent='Пароль не должен содержать пробелы и символы | # & = — только латиница, цифры, дефис, подчёркивание.';warn.classList.remove('hidden');sErr();return}
+  warn.classList.add('hidden');
+  gen={url,token,shop};save(LS.gen,gen);
+  const str='SKLAD|'+url+'|'+token+'|'+shop;
+  $('genStr').textContent=str;$('genStr').classList.remove('hidden');$('genActions').classList.remove('hidden');
+  const box=$('genQr');box.classList.remove('hidden');
+  if(typeof qrcode==='undefined'){box.innerHTML='<div style="color:#221B10;font-size:13px;text-align:center;padding:20px">Библиотека QR не загрузилась.<br>Скопируй строку ниже и вставь в любой генератор QR.</div>'}
+  else{try{const qr=qrcode(0,'M');qr.addData(str);qr.make();
+    box.innerHTML=qr.createSvgTag({cellSize:6,margin:4,scalable:true});
+    const svg=box.querySelector('svg');if(svg){svg.removeAttribute('width');svg.removeAttribute('height')}}catch(e){box.innerHTML='<div style="color:#221B10;padding:20px">Не удалось построить QR: строка слишком длинная.</div>'}}
+  sOk();buzz(30)};
+$('genCopy').onclick=async()=>{const s=$('genStr').textContent;
+  try{await navigator.clipboard.writeText(s);toast('Строка скопирована')}
+  catch{const r=document.createRange();r.selectNodeContents($('genStr'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast('Выделено — скопируй вручную')}};
+$('genApply').onclick=()=>{const c=parseConfig($('genStr').textContent);if(c&&c.url&&c.token){closeSheets();applyConfig(c)}};
+
 function openSheet(id){$('scrim').classList.add('on');$(id).classList.add('on')}
 function closeSheets(){$('scrim').classList.remove('on');document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))}
 $('scrim').onclick=closeSheets;
 function toast(msg,action,fn){const el=document.createElement('div');el.className='toast';el.innerHTML='<span>'+esc(msg)+'</span>';
   if(action){const b=document.createElement('button');b.textContent=action;b.onclick=()=>{fn&&fn();el.remove()};el.appendChild(b)}
-  $('toasts').appendChild(el);setTimeout(()=>el.remove(),action?6000:3000)}
+  $('toasts').appendChild(el);setTimeout(()=>el.remove(),action?6000:3200)}
 
-/* инициализация */
 (function init(){
   applySet();
   const q=new URLSearchParams(location.search);
   const shop=q.get('shop');
   if(['1','2','3','4'].includes(shop)){shopLock=+shop;place=SHOPS[+shop-1];mode='продажа'}
   const link=parseConfig(location.href);
-  if(link&&link.url&&link.token)applyConfig(link);
+  if(link&&link.url&&link.token){cfg={url:clean(link.url),token:clean(link.token)};save(LS.cfg,cfg);
+    const s=String(link.shop||'0');if(['1','2','3','4'].includes(s)){shopLock=+s;place=SHOPS[+s-1];mode='продажа'}}
   if(location.hash||q.get('url')||q.get('token'))history.replaceState(null,'',location.pathname+(shopLock?'?shop='+shopLock:''));
   renderCtx();updateNet();
   show(cfg.url&&cfg.token?'main':'setup');
