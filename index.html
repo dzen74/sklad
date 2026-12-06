@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Учёт</title>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0 auto;padding:12px;max-width:520px;background:#fafafa}
+  h1{font-size:18px;margin:4px 0 12px}
+  select,input,button{font-size:16px}
+  .row{display:flex;gap:8px;margin:8px 0}
+  .row>*{flex:1}
+  button{padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff}
+  button.primary{background:#1a73e8;color:#fff;border:none;font-weight:600}
+  button:disabled{opacity:.4}
+  #reader{width:100%;border-radius:10px;overflow:hidden}
+  .card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:14px;margin:10px 0}
+  .sku{font-size:22px;font-weight:700;word-break:break-all}
+  .qty{display:flex;align-items:center;gap:12px;justify-content:center;margin:12px 0}
+  .qty button{flex:0 0 56px;font-size:22px;padding:10px}
+  .qty span{font-size:28px;min-width:48px;text-align:center}
+  #status{padding:10px;font-weight:600;min-height:22px}
+  .ok{color:#188038}.err{color:#d93025}
+  details{margin-top:14px;font-size:14px}
+  details input{width:100%;box-sizing:border-box;padding:8px;margin:4px 0}
+  pre{background:#eee;padding:8px;font-size:12px;white-space:pre-wrap;max-height:160px;overflow:auto}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<h1>📦 Учёт</h1>
+
+<div class="row">
+  <select id="mode">
+    <option value="продажа">Продажа</option>
+    <option value="перемещение">Перемещение</option>
+    <option value="приход">Приход</option>
+  </select>
+  <select id="place">
+    <option>Магазин1</option><option>Магазин2</option>
+    <option>Магазин3</option><option>Магазин4</option>
+  </select>
+</div>
+<div id="route" class="card" style="padding:8px;color:#555"></div>
+
+<button id="scanBtn" class="primary" style="width:100%">📷 Сканировать</button>
+<div id="reader" class="hidden"></div>
+
+<div id="confirm" class="card hidden">
+  <div class="sku" id="cSku"></div>
+  <div id="cRoute" style="color:#555;margin:6px 0"></div>
+  <div class="qty">
+    <button id="minus">−</button><span id="qty">1</span><button id="plus">+</button>
+  </div>
+  <div class="row">
+    <button id="cancel">Отмена</button>
+    <button id="ok" class="primary">Подтвердить</button>
+  </div>
+</div>
+
+<div id="status"></div>
+<button id="retry" class="hidden" style="width:100%">🔁 Повторить отправку</button>
+
+<details>
+  <summary>⚙️ Настройки (URL и пароль)</summary>
+  <input id="url" placeholder="URL .../exec">
+  <input id="token" placeholder="SECRET">
+  <div style="color:#888">Хранится только в этом телефоне. В файл не вписывать!</div>
+</details>
+<details><summary>Лог</summary><pre id="log"></pre></details>
+
+<script>
+const $ = id => document.getElementById(id);
+let scanner = null, busy = false, unsent = false, pending = null, lastOp = null, qty = 1;
+
+['url','token','mode','place'].forEach(id => {
+  const v = localStorage.getItem('s_' + id);
+  if (v) $(id).value = v;
+  $(id).onchange = () => { localStorage.setItem('s_' + id, $(id).value); updateRoute(); };
+});
+function updateRoute() {
+  const m = $('mode').value, p = $('place').value;
+  $('route').textContent = m === 'продажа' ? p + ' → покупатель'
+    : m === 'перемещение' ? 'Склад → ' + p : 'поставщик → Склад';
+  $('place').classList.toggle('hidden', m === 'приход');
+}
+updateRoute();
+
+function log(t) { $('log').textContent = new Date().toLocaleTimeString() + ' ' + t + '\n' + $('log').textContent; }
+function status(t, cls) { $('status').textContent = t; $('status').className = cls || ''; }
+
+$('scanBtn').onclick = async () => {
+  if (busy) return;
+  if (unsent) { status('Сначала отправь зависшую операцию — кнопка «Повторить»', 'err'); return; }
+  if (!$('url').value || !$('token').value) { status('Заполни настройки внизу (URL и SECRET)', 'err'); return; }
+  $('confirm').classList.add('hidden'); $('retry').classList.add('hidden'); status('');
+  $('reader').classList.remove('hidden'); $('scanBtn').disabled = true;
+  scanner = new Html5Qrcode('reader');
+  try {
+    await scanner.start({ facingMode: 'environment' },
+      { fps: 10, qrbox: (vw, vh) => { const s = Math.floor(Math.min(vw, vh) * 0.7); return { width: s, height: s }; } },
+      text => onScan(text), () => {});
+  } catch (e) {
+    status('Камера не открылась: ' + e, 'err');
+    $('reader').classList.add('hidden'); $('scanBtn').disabled = false; scanner = null;
+  }
+};
+
+async function onScan(text) {
+  if (!scanner) return;
+  const s = scanner; scanner = null;
+  try { await s.stop(); } catch (e) {}
+  s.clear();
+  $('reader').classList.add('hidden'); $('scanBtn').disabled = false;
+  pending = text.trim(); qty = 1; $('qty').textContent = 1;
+  $('cSku').textContent = pending;
+  $('cRoute').textContent = $('route').textContent;
+  $('confirm').classList.remove('hidden');
+  if (navigator.vibrate) navigator.vibrate(60);
+}
+
+$('minus').onclick = () => { if (qty > 1) { qty--; $('qty').textContent = qty; } };
+$('plus').onclick = () => { qty++; $('qty').textContent = qty; };
+$('cancel').onclick = () => { $('confirm').classList.add('hidden'); pending = null; status('Отменено'); };
+$('ok').onclick = () => {
+  const m = $('mode').value, p = $('place').value;
+  const op = {
+    id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+    type: m, sku: pending, qty: qty,
+    from: m === 'продажа' ? p : m === 'перемещение' ? 'Склад' : 'поставщик',
+    to:   m === 'продажа' ? 'покупатель' : m === 'перемещение' ? p : 'Склад',
+    who: m === 'продажа' ? p : 'админ',
+    time: new Date().toISOString()
+  };
+  $('confirm').classList.add('hidden');
+  sendOp(op);
+};
+$('retry').onclick = () => { if (lastOp) sendOp(lastOp); };
+
+async function sendOp(op) {
+  busy = true; lastOp = op;
+  $('scanBtn').disabled = true; $('retry').classList.add('hidden');
+  status('⏳ отправляю...');
+  const t0 = Date.now();
+  log('→ ' + op.type + ' ' + op.sku + ' x' + op.qty);
+  try {
+    const res = await fetch($('url').value.trim(), {
+      method: 'POST',
+      body: JSON.stringify({ token: $('token').value.trim(), op: op })
+    });
+    const data = await res.json();
+    log('← (' + ((Date.now() - t0) / 1000).toFixed(1) + 'с) ' + JSON.stringify(data));
+    unsent = false; lastOp = null;
+    if (data.ok) {
+      const left = data.remaining;
+      const msg = data.duplicate ? '✅ уже было записано (повтор)'
+        : op.type === 'продажа' ? '✅ продано. Осталось в ' + op.from + ': ' + left
+        : op.type === 'перемещение' ? '✅ перевезено. В ' + op.to + ' теперь: ' + left
+        : '✅ принято. На складе: ' + left;
+      status(msg, 'ok');
+    } else {
+      status('⛔ ' + data.error, 'err');
+    }
+  } catch (e) {
+    log('✗ ' + e.message);
+    unsent = true;
+    status('⛔ сеть оборвалась. Жми «Повторить» — задвоения не будет.', 'err');
+    $('retry').classList.remove('hidden');
+  } finally {
+    busy = false; $('scanBtn').disabled = false; pending = null;
+  }
+}
+</script>
+</body>
+</html>
