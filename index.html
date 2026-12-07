@@ -20,33 +20,26 @@
   --ink:#14171B; --ink-2:#1A1E23; --surf:#22272D; --surf-2:#2B3138; --surf-3:#343B43;
   --line:#3A424B; --line-2:#4C5661;
   --text:#F2F5F7; --text-2:#AEB8C2; --text-3:#8B959F;
-  --cream:#F6DFA0; --amber:#FFCE6A; --mint:#7FE7C7; --coral:#FF9A8B;
-  --sky:#7FDEEC; --violet:#C0AEE6; --rose:#F5AEC8;
+  --cream:#F6DFA0; --mint:#7FE7C7; --coral:#FF9A8B; --sky:#7FDEEC; --violet:#C0AEE6; --rose:#F5AEC8;
   --ok:#7FE7C7; --ok-bg:rgba(127,231,199,.15);
   --warn:#F6DFA0; --warn-bg:rgba(246,223,160,.15);
   --bad:#FF9A8B; --bad-bg:rgba(255,154,139,.15);
   --grad-card:linear-gradient(155deg,#5C6C97 0%,#7E86AE 45%,#B9AECF 100%);
   --glow:0 0 42px rgba(246,223,160,.30);
-  --sh-1:0 2px 10px rgba(0,0,0,.30);
-  --sh-2:0 10px 30px rgba(0,0,0,.38);
-  --sh-3:0 -14px 50px rgba(0,0,0,.55);
-  --r-xl:30px; --r-lg:24px; --r-md:18px; --r-sm:14px;
-  --nav-h:78px;
+  --sh-1:0 2px 10px rgba(0,0,0,.30); --sh-2:0 10px 30px rgba(0,0,0,.38); --sh-3:0 -14px 50px rgba(0,0,0,.55);
+  --r-xl:30px; --r-lg:24px; --r-md:18px; --r-sm:14px; --nav-h:78px;
 }
 [data-theme="light"]{
   --ink:#F1F2F4; --ink-2:#E9EBEE; --surf:#FFFFFF; --surf-2:#F5F7F9; --surf-3:#EAEDF1;
   --line:#DDE1E6; --line-2:#C3C9D1;
   --text:#101317; --text-2:#525A63; --text-3:#6E767F;
-  --cream:#15181C; --amber:#15181C; --mint:#0B8A66; --coral:#C7402F;
-  --sky:#0A6E85; --violet:#5B3F9C; --rose:#A32C63;
+  --cream:#15181C; --mint:#0B8A66; --coral:#C7402F; --sky:#0A6E85; --violet:#5B3F9C; --rose:#A32C63;
   --ok:#0B8A66; --ok-bg:rgba(11,138,102,.12);
   --warn:#7A5806; --warn-bg:rgba(246,223,160,.34);
   --bad:#C7402F; --bad-bg:rgba(199,64,47,.12);
   --grad-card:linear-gradient(155deg,#E4E8F0 0%,#EFEDF5 50%,#FFFFFF 100%);
   --glow:0 6px 26px rgba(20,23,27,.16);
-  --sh-1:0 1px 4px rgba(20,23,27,.08);
-  --sh-2:0 8px 24px rgba(20,23,27,.10);
-  --sh-3:0 -12px 40px rgba(20,23,27,.14);
+  --sh-1:0 1px 4px rgba(20,23,27,.08); --sh-2:0 8px 24px rgba(20,23,27,.10); --sh-3:0 -12px 40px rgba(20,23,27,.14);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overscroll-behavior:contain}
@@ -102,14 +95,12 @@ header{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:8px;
 .btn-bad{background:var(--bad-bg);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 34%,transparent)}
 .btn-sm{padding:14px 16px;font-size:.72rem;min-height:50px}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.linkbtn{background:none;border:none;color:var(--text-2);font-family:inherit;font-size:.72rem;font-weight:700;cursor:pointer;padding:12px;
-  border-bottom:1px dashed var(--line-2)}
+.linkbtn{background:none;border:none;color:var(--text-2);font-family:inherit;font-size:.72rem;font-weight:700;cursor:pointer;padding:12px;border-bottom:1px dashed var(--line-2)}
 .hint{font-size:.66rem;color:var(--text-3);line-height:1.55;text-align:center}
 .spacer{flex:1;min-height:10px}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:0 14px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
 .nav-in{pointer-events:auto;max-width:452px;margin:0 auto;height:var(--nav-h);display:flex;align-items:center;justify-content:space-around;
-  background:color-mix(in srgb,var(--surf) 96%,transparent);border:1px solid var(--line-2);border-radius:999px;
-  box-shadow:var(--sh-2);backdrop-filter:blur(16px);padding:0 6px}
+  background:color-mix(in srgb,var(--surf) 96%,transparent);border:1px solid var(--line-2);border-radius:999px;box-shadow:var(--sh-2);backdrop-filter:blur(16px);padding:0 6px}
 .nav-b{width:58px;height:58px;border-radius:50%;border:none;background:transparent;color:var(--text-3);display:grid;place-items:center;cursor:pointer;transition:.22s;position:relative}
 .nav-b:active{transform:scale(.9)}
 .nav-b.on{background:var(--cream);color:#15181C;box-shadow:0 0 24px rgba(246,223,160,.32)}
@@ -193,8 +184,7 @@ input:focus,select:focus{outline:none;border-color:color-mix(in srgb,var(--cream
 .scanner.on{display:flex}
 .scan-top{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;color:#fff}
 .scan-top .st{flex:1;font-size:.78rem;font-weight:700}
-.sbtn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.10);
-  color:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.sbtn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.10);color:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
 .sbtn.on{background:var(--cream);color:#15181C;border-color:transparent}
 .scan-body{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
 #reader{width:100%;max-width:520px}
@@ -205,8 +195,7 @@ input:focus,select:focus{outline:none;border-color:color-mix(in srgb,var(--cream
 .vf .b{top:0;right:0;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
 .vf .c{bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 10px}
 .vf .d{bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 10px 0}
-.laser{position:absolute;left:8px;right:8px;height:2px;background:linear-gradient(90deg,transparent,var(--cream),transparent);
-  box-shadow:0 0 16px var(--cream);animation:sweep 2.1s ease-in-out infinite}
+.laser{position:absolute;left:8px;right:8px;height:2px;background:linear-gradient(90deg,transparent,var(--cream),transparent);box-shadow:0 0 16px var(--cream);animation:sweep 2.1s ease-in-out infinite}
 @keyframes sweep{0%,100%{top:8%}50%{top:90%}}
 .scan-hint{color:rgba(255,255,255,.72);font-size:.68rem;text-align:center;padding:14px 18px calc(20px + env(safe-area-inset-bottom))}
 .scrim{position:fixed;inset:0;z-index:60;background:rgba(8,10,13,.68);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.26s}
@@ -230,8 +219,7 @@ input:focus,select:focus{outline:none;border-color:color-mix(in srgb,var(--cream
 .cf-card .sb.zero{background:rgba(255,154,139,.95);color:#2A100C}
 .cf-card .sb.low{background:rgba(246,223,160,.95);color:#2A2208}
 .qty{display:flex;align-items:center;justify-content:center;gap:24px;margin:18px 0}
-.qty button{width:66px;height:66px;border-radius:50%;border:1px solid var(--line-2);background:var(--surf);color:var(--text);
-  display:grid;place-items:center;cursor:pointer;transition:.16s;flex:0 0 auto}
+.qty button{width:66px;height:66px;border-radius:50%;border:1px solid var(--line-2);background:var(--surf);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.16s;flex:0 0 auto}
 .qty button:active{transform:scale(.9);background:var(--surf-3)}
 .qty span{font-size:1.9rem;font-weight:800;min-width:60px;text-align:center}
 .note{font-size:.7rem;line-height:1.55;padding:14px;border-radius:var(--r-sm);margin:12px 0}
@@ -241,13 +229,10 @@ input:focus,select:focus{outline:none;border-color:color-mix(in srgb,var(--cream
 .kv span{color:var(--text-3)}.kv b{font-weight:700;overflow-wrap:anywhere}
 .qrbox{background:#fff;border-radius:var(--r-lg);padding:18px;display:grid;place-items:center;margin:14px 0}
 .qrbox svg{width:100%;max-width:270px;height:auto;display:block}
-.toasts{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));z-index:95;
-  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
-.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;max-width:452px;padding:15px 16px;
-  border-radius:var(--r-md);background:var(--surf-3);border:1px solid var(--line-2);color:var(--text);
-  font-size:.72rem;font-weight:600;box-shadow:var(--sh-2);animation:tin .28s both;line-height:1.4}
-.toast button{margin-left:auto;padding:10px 14px;border-radius:999px;border:none;background:var(--cream);color:#15181C;
-  font-family:inherit;font-weight:800;font-size:.66rem;cursor:pointer;flex:0 0 auto}
+.toasts{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));z-index:95;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;max-width:452px;padding:15px 16px;border-radius:var(--r-md);
+  background:var(--surf-3);border:1px solid var(--line-2);color:var(--text);font-size:.72rem;font-weight:600;box-shadow:var(--sh-2);animation:tin .28s both;line-height:1.4}
+.toast button{margin-left:auto;padding:10px 14px;border-radius:999px;border:none;background:var(--cream);color:#15181C;font-family:inherit;font-weight:800;font-size:.66rem;cursor:pointer;flex:0 0 auto}
 [data-theme="light"] .toast button{color:#fff}
 @keyframes tin{from{opacity:0;transform:translateY(14px)}}
 .swipehint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.6rem;color:var(--text-3);margin-top:10px}
@@ -380,7 +365,10 @@ input:focus,select:focus{outline:none;border-color:color-mix(in srgb,var(--cream
       <div class="hint" style="text-align:left;margin-top:8px">Кнопка «Аа» вверху переключает размер по кругу.</div>
     </div>
     <div class="card pad">
-      <div class="lbl" style="margin-top:0">Адрес скрипта</div>
+      <div class="lbl" style="margin-top:0">Доступ</div>
+      <div class="readout" id="accessLine">—</div>
+      <button class="btn btn-ghost btn-sm" id="whoBtn" style="margin-bottom:10px">Обновить права с сервера</button>
+      <div class="lbl">Адрес скрипта</div>
       <div class="readout mono" id="setUrl">—</div>
       <div class="testline" id="testLine"></div>
       <button class="btn btn-ghost btn-sm" id="testBtn" style="margin-bottom:10px">Проверить связь</button>
@@ -462,7 +450,7 @@ input:focus,select:focus{outline:none;border-color:color-mix(in srgb,var(--cream
   <div class="lbl">Содержимое кода</div><div class="readout mono" id="rawText"></div>
   <div class="note note-w" id="rawWhy"></div>
   <div class="lbl">Правильный формат</div>
-  <div class="readout mono">SKLAD|https://script.google.com/macros/s/…/exec|пароль|1</div>
+  <div class="readout mono">SKLAD|https://script.google.com/macros/s/…/exec|токен|1</div>
   <div class="row" style="margin-top:14px">
     <button class="btn btn-line" id="rawClose">Закрыть</button>
     <button class="btn btn-cream" id="rawGen">Создать QR</button>
@@ -472,19 +460,18 @@ input:focus,select:focus{outline:none;border-color:color-mix(in srgb,var(--cream
 
 <div class="sheet" id="genSheet">
   <div class="grab"></div><h3>Создать QR настройки</h3>
-  <p class="sub">Заполни на устройстве администратора, покажи код продавцу — он отсканирует его в приложении.</p>
+  <p class="sub">Токены берутся из листа «Доступ»: админский — себе, токен магазина — его продавцам.</p>
   <div class="lbl" style="margin-top:0">Адрес скрипта (/exec)</div>
   <input id="genUrl" class="mono" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
-  <div class="lbl">Пароль SECRET</div>
-  <input id="genToken" class="mono" placeholder="латиница-цифры-дефис" autocomplete="off" spellcheck="false">
+  <div class="lbl">Токен доступа</div>
+  <input id="genToken" class="mono" placeholder="m1-… или adm-…" autocomplete="off" spellcheck="false">
   <div class="lbl">Куда привязать</div>
   <select id="genShop">
     <option value="0">Администратор · все режимы</option>
     <option value="1">Магазин1</option><option value="2">Магазин2</option>
     <option value="3">Магазин3</option><option value="4">Магазин4</option>
   </select>
-  <div class="lbl">Ссылка на таблицу (только для админа)</div>
-  <input id="genSheetUrl" class="mono" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off" spellcheck="false">
+  <div class="note note-w">Роль определяет сервер по токену. Выбор магазина здесь — только подсказка интерфейсу.</div>
   <div class="note note-w hidden" id="genWarn"></div>
   <button class="btn btn-cream" id="genMake" style="margin-top:14px">Показать QR</button>
   <div class="qrbox hidden" id="genQr"></div>
@@ -499,16 +486,14 @@ input:focus,select:focus{outline:none;border-color:color-mix(in srgb,var(--cream
 <div class="toasts" id="toasts"></div>
 
 <script>
-/* ===== СКЛАД · сборка 2026-12-07-ui3 =====
-   Apps Script v4. Жест «назад» больше не закрывает приложение,
-   добавлены свайпы между разделами, смахивание шторок вниз и размер текста. */
-const BUILD='2026-12-07 · ui3';
+/* ===== СКЛАД · сборка 2026-12-07-ui4 · допуски с сервера ===== */
+const BUILD='2026-12-07 · ui4';
 const $=id=>document.getElementById(id);
-const SHOPS=['Магазин1','Магазин2','Магазин3','Магазин4'];
-const PLACES=['Склад'].concat(SHOPS);
+let SHOPS=['Магазин1','Магазин2','Магазин3','Магазин4'];
+let PLACES=['Склад'].concat(SHOPS);
 const REASONS=['брак','порча','недостача','образец'];
 const SIZES=[{px:16,n:'Мелкий'},{px:18,n:'Обычный'},{px:20,n:'Крупный'},{px:23,n:'Очень крупный'}];
-const LS={cfg:'sklad.cfg.v5',ops:'sklad.ops.v5',set:'sklad.set.v7',gen:'sklad.gen.v5',cat:'sklad.cat.v5',sal:'sklad.sal.v5'};
+const LS={cfg:'sklad.cfg.v6',ops:'sklad.ops.v5',set:'sklad.set.v7',gen:'sklad.gen.v5',cat:'sklad.cat.v5',sal:'sklad.sal.v5'};
 
 const SVG={
   cart:'<path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.7a2 2 0 002-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>',
@@ -543,13 +528,14 @@ const KINDS={
 };
 const BADGE={done:'записано',queued:'в очереди',sending:'отправка',failed:'сеть',rejected:'отклонено'};
 
-let cfg=load(LS.cfg,{url:'',token:'',shop:'0',sheet:''});
+let cfg=load(LS.cfg,{url:'',token:'',shop:'0',sheet:'',role:'',place:'',name:''});
 let ops=load(LS.ops,[]);
 let set=load(LS.set,{sound:true,haptic:true,theme:'dark',size:2});
-let gen=load(LS.gen,{url:'',token:'',shop:'0',sheet:''});
+let gen=load(LS.gen,{url:'',token:'',shop:'0'});
 let catalog=load(LS.cat,null),sales=load(LS.sal,null);
 let kind='продажа',place='Магазин1',moveFrom='Склад',moveTo='Магазин1',reason='брак',dir='minus';
-let shopLock=null,qty=1,pendingSku=null,curScreen='setup';
+let locked=false,lockedPlace='',myName='',serverV=4,allowed=null;
+let qty=1,pendingSku=null,curScreen='setup';
 let scanner=null,scanPurpose=null,torch=false,flushing=false;
 let view='all',sort='new',stockPlace='Все',lowOnly=false,salesPlace='Все',audio=null,exitArmed=false;
 
@@ -560,6 +546,7 @@ function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 function clean(s){return String(s??'').replace(/[\u200B-\u200D\uFEFF\u00A0]/g,'').trim()}
 function cap(s){s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)}
 function isToday(t){const d=new Date(t),n=new Date();return d.getDate()===n.getDate()&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}
+function kindsAllowed(){return allowed&&allowed.length?allowed:(locked?['продажа','возврат']:Object.keys(KINDS))}
 
 function beep(f,d,type,g){if(!set.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();
   const o=audio.createOscillator(),ga=audio.createGain();o.type=type||'sine';o.frequency.value=f;ga.gain.value=g||.13;
@@ -589,12 +576,10 @@ $('sizeBtn').onclick=()=>{set.size=(set.size+1)%SIZES.length;applySet();buzz(12)
 $('soundBtn').onclick=()=>{set.sound=!set.sound;applySet();if(set.sound)sOk()};
 $('themeBtn').onclick=()=>{set.theme=set.theme==='dark'?'light':'dark';applySet()};
 
-/* ---------- разделы ---------- */
 function navItems(){
-  const b=[{k:'main',i:'scan',t:'Скан'},{k:'journal',i:'list',t:'Журнал'}];
-  if(!shopLock)b.push({k:'stock',i:'box',t:'Остатки'},{k:'sales',i:'chart',t:'Продажи'});
-  b.push({k:'settings',i:'gear',t:'Настройки'});
-  return b;
+  return [{k:'main',i:'scan',t:'Скан'},{k:'journal',i:'list',t:'Журнал'},
+          {k:'stock',i:'box',t:'Остатки'},{k:'sales',i:'chart',t:'Продажи'},
+          {k:'settings',i:'gear',t:'Настройки'}];
 }
 function renderNav(){
   const pend=ops.filter(o=>['queued','sending','failed'].includes(o.status)).length;
@@ -618,26 +603,22 @@ function show(name){
   renderNav();window.scrollTo(0,0);
 }
 function navStep(d){
-  const items=navItems().map(n=>n.k);
-  const i=items.indexOf(curScreen);
+  const items=navItems().map(n=>n.k),i=items.indexOf(curScreen);
   if(i<0)return;
   const j=Math.min(items.length-1,Math.max(0,i+d));
   if(j!==i){buzz(14);show(items[j])}
 }
 document.querySelectorAll('.back-b').forEach(b=>b.onclick=()=>goBack());
 
-/* ---------- жест «назад» не закрывает приложение ---------- */
 function sheetOpen(){return document.querySelector('.sheet.on')}
 function scannerOpen(){return $('scanner').classList.contains('on')}
 function goBack(){
   if(sheetOpen()){closeSheets();return true}
   if(scannerOpen()){stopScanner();return true}
-  if(curScreen!=='main'&&curScreen!=='setup'){show(shopLock?'main':'main');return true}
+  if(curScreen!=='main'&&curScreen!=='setup'){show('main');return true}
   return false;
 }
-function seedHistory(){
-  try{history.replaceState({sklad:0},'');history.pushState({sklad:1},'')}catch(e){}
-}
+function seedHistory(){try{history.replaceState({sklad:0},'');history.pushState({sklad:1},'')}catch(e){}}
 window.addEventListener('popstate',()=>{
   if(goBack()){try{history.pushState({sklad:1},'')}catch(e){};return}
   if(exitArmed){try{history.back()}catch(e){};return}
@@ -646,12 +627,10 @@ window.addEventListener('popstate',()=>{
   try{history.pushState({sklad:1},'')}catch(e){}
 });
 
-/* ---------- свайпы ---------- */
 let ts=null;
 document.addEventListener('touchstart',e=>{
   if(e.touches.length!==1){ts=null;return}
-  const t=e.touches[0];
-  ts={x:t.clientX,y:t.clientY,t:Date.now(),el:e.target};
+  const t=e.touches[0];ts={x:t.clientX,y:t.clientY,t:Date.now(),el:e.target};
 },{passive:true});
 document.addEventListener('touchend',e=>{
   if(!ts)return;
@@ -659,9 +638,8 @@ document.addEventListener('touchend',e=>{
   ts=null;
   if(dt>700||scannerOpen()||sheetOpen())return;
   if(el&&el.closest&&el.closest('.chips,input,select,textarea,.sheet'))return;
-  if(Math.abs(dx)>72&&Math.abs(dy)<46){navStep(dx<0?1:-1)}
+  if(Math.abs(dx)>72&&Math.abs(dy)<46)navStep(dx<0?1:-1);
 },{passive:true});
-
 document.querySelectorAll('.sheet').forEach(sh=>{
   let sy=null,dd=0;
   sh.addEventListener('touchstart',e=>{
@@ -670,8 +648,7 @@ document.querySelectorAll('.sheet').forEach(sh=>{
   },{passive:true});
   sh.addEventListener('touchmove',e=>{
     if(sy===null)return;
-    dd=Math.max(0,e.touches[0].clientY-sy);
-    sh.style.transform='translateY('+dd+'px)';
+    dd=Math.max(0,e.touches[0].clientY-sy);sh.style.transform='translateY('+dd+'px)';
   },{passive:true});
   sh.addEventListener('touchend',()=>{
     if(sy===null)return;
@@ -681,7 +658,6 @@ document.querySelectorAll('.sheet').forEach(sh=>{
   },{passive:true});
 });
 
-/* ---------- контекст операции ---------- */
 function routeOf(){
   if(kind==='продажа')return place+' → покупатель';
   if(kind==='возврат')return 'покупатель → '+place;
@@ -695,29 +671,34 @@ function renderCtx(){
   $('ctxIcon').innerHTML=svg(k.icon,22);
   $('ctxMode').textContent=k.label;
   $('ctxRoute').textContent=routeOf();
-  $('ctxBtn').classList.toggle('locked',!!shopLock);
-  $('ctxChev').innerHTML=shopLock?svg('lock',18):svg('chev',20);
-  $('roleLine').textContent=shopLock?place:'администратор · все магазины';
+  $('ctxBtn').classList.toggle('locked',locked);
+  $('ctxChev').innerHTML=locked?svg('lock',18):svg('chev',20);
+  $('roleLine').textContent=locked?(myName||lockedPlace):'администратор · все магазины';
 }
 function applyLock(){
-  const l=!!shopLock;
-  $('genFromSetup').classList.toggle('hidden',l);
-  $('genFromSettings').classList.toggle('hidden',l);
-  $('sheetBtn').classList.toggle('hidden',l||!cfg.sheet);
-  if(l&&['перемещение','приход','списание','корректировка'].includes(kind))kind='продажа';
+  $('genFromSetup').classList.toggle('hidden',locked);
+  $('genFromSettings').classList.toggle('hidden',locked);
+  $('sheetBtn').classList.toggle('hidden',locked||!cfg.sheet);
+  const allow=kindsAllowed();
+  if(allow.indexOf(kind)===-1)kind=allow[0]||'продажа';
+  if(locked&&lockedPlace)place=lockedPlace;
 }
-$('ctxBtn').onclick=()=>{if(shopLock){toast('Режим зафиксирован: '+place);return}buildCtx();openSheet('ctxSheet')};
+$('ctxBtn').onclick=()=>{
+  if(kindsAllowed().length<2){toast('Доступна только операция «'+KINDS[kind].label+'»');return}
+  buildCtx();openSheet('ctxSheet');
+};
 function chipRow(list,active,attr){
   return list.map(v=>'<button class="chip'+(v===active?' on':'')+'" data-'+attr+'="'+esc(v)+'">'+esc(cap(v))+'</button>').join('');
 }
 function buildCtx(){
-  $('modeChips').innerHTML=Object.keys(KINDS).map(k=>'<button class="chip'+(k===kind?' on':'')+'" data-k="'+k+'">'+KINDS[k].label+'</button>').join('');
+  const allow=kindsAllowed();
+  $('modeChips').innerHTML=allow.map(k=>'<button class="chip'+(k===kind?' on':'')+'" data-k="'+k+'">'+KINDS[k].label+'</button>').join('');
   $('placeChips').innerHTML=chipRow(SHOPS,place,'p');
   $('fromChips').innerHTML=chipRow(PLACES,moveFrom,'f');
   $('toChips').innerHTML=chipRow(PLACES,moveTo,'t');
   $('reasonChips').innerHTML=chipRow(REASONS,reason,'r');
   document.querySelectorAll('#dirChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.d===dir));
-  $('placeBlock').classList.toggle('hidden',!['продажа','возврат','списание','корректировка'].includes(kind));
+  $('placeBlock').classList.toggle('hidden',!['продажа','возврат','списание','корректировка'].includes(kind)||locked);
   $('moveBlock').classList.toggle('hidden',kind!=='перемещение');
   $('reasonBlock').classList.toggle('hidden',kind!=='списание');
   $('dirBlock').classList.toggle('hidden',kind!=='корректировка');
@@ -733,7 +714,6 @@ $('reasonChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;reas
 $('dirChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;dir=c.dataset.d;buildCtx();renderCtx();buzz(12)};
 $('ctxDone').onclick=()=>{if(kind==='перемещение'&&moveFrom===moveTo){toast('Выбери разные места');return}closeSheets()};
 
-/* ---------- сканер ---------- */
 async function startScanner(purpose){
   if(typeof Html5Qrcode==='undefined'){toast('Сканер не загрузился — обнови страницу при интернете');return}
   scanPurpose=purpose;torch=false;$('torchBtn').classList.remove('on');
@@ -765,9 +745,9 @@ function showRaw(raw,c){
   $('rawText').textContent=raw||'(пусто)';
   let why;
   if(!raw)why='Код пустой.';
-  else if(/^https?:\/\/[^ ]*github\.io/i.test(raw)&&!/url=/i.test(raw))why='Это ссылка на страницу приложения, а не QR настройки: в ней нет адреса скрипта и пароля. Создай код кнопкой ниже.';
-  else if(/script\.google\.com/i.test(raw)&&!c)why='Похоже на адрес скрипта, но не хватает пароля.';
-  else if(c&&c.url&&!c.token)why='Адрес есть, пароля нет. Проверь, что при генерации заполнен SECRET.';
+  else if(/^https?:\/\/[^ ]*github\.io/i.test(raw)&&!/url=/i.test(raw))why='Это ссылка на страницу приложения, а не QR настройки: в ней нет адреса скрипта и токена. Создай код кнопкой ниже.';
+  else if(/script\.google\.com/i.test(raw)&&!c)why='Похоже на адрес скрипта, но не хватает токена.';
+  else if(c&&c.url&&!c.token)why='Адрес есть, токена нет. Возьми токен из листа «Доступ».';
   else if(/^[A-ZА-Я0-9\-\.]+$/i.test(raw)&&raw.length<40)why='Это похоже на артикул товара. Такой код сканируют на главном экране.';
   else why='Формат не распознан. Нужны части, разделённые вертикальной чертой |.';
   $('rawWhy').textContent=why;openSheet('rawSheet');
@@ -776,11 +756,10 @@ $('rawClose').onclick=closeSheets;
 $('rawRetry').onclick=()=>{closeSheets();startScanner('setup')};
 $('rawGen').onclick=()=>{closeSheets();openGen()};
 
-/* ---------- подтверждение ---------- */
 function openConfirm(sku){
   pendingSku=sku;qty=1;$('qVal').textContent=1;
   $('cfTitle').textContent=KINDS[kind].label;
-  $('cfSub').textContent=shopLock?place:'Администратор';
+  $('cfSub').textContent=locked?(myName||lockedPlace):'Администратор';
   $('cfSku').textContent=sku;
   $('cfName').textContent='';$('cfStock').innerHTML='';
   $('cfRoute').textContent=routeOf();
@@ -795,7 +774,7 @@ async function enrich(sku){
   if(!j){$('cfName').textContent='Не удалось проверить — можно подтвердить';return}
   if(!j.ok){
     $('cfName').textContent='';
-    $('cfErr').textContent=j.error+'. Операция не будет записана — проверь наклейку или добавь артикул в справочник.';
+    $('cfErr').textContent=j.error+'. Операция не будет записана.';
     $('cfErr').classList.remove('hidden');$('cfOk').disabled=true;sErr();return;
   }
   $('cfName').textContent=j.name||'Без названия';
@@ -825,15 +804,17 @@ function buildOp(sku,q){
   else if(kind==='возврат'){from='покупатель';to=place}
   else if(kind==='приход'){from='поставщик';to='Склад'}
   else if(kind==='перемещение'){from=moveFrom;to=moveTo}
-  else if(kind==='списание'){type='корректировка';from=place;to='корректировка';comment='списание: '+reason}
+  else if(kind==='списание'){
+    if(serverV>=5){type='списание';from=place;to='списание';comment=reason}
+    else{type='корректировка';from=place;to='корректировка';comment='списание: '+reason}
+  }
   else{type='корректировка';comment='инвентаризация: '+(dir==='minus'?'недостача':'излишек');
     if(dir==='minus'){from=place;to='корректировка'}else{from='корректировка';to=place}}
   return{id:uid(),kind:kind,type:type,sku:sku,qty:q,from:from,to:to,comment:comment,
-    who:shopLock?place:'админ',time:new Date().toISOString(),offline:!navigator.onLine,
+    who:locked?(myName||lockedPlace):'админ',time:new Date().toISOString(),offline:!navigator.onLine,
     status:'queued',attempts:0,createdAt:Date.now()};
 }
 
-/* ---------- очередь ---------- */
 function saveOps(){
   if(ops.length>300){
     const pending=[],rest=[];
@@ -869,7 +850,10 @@ async function flush(){
         offline:!!op.offline,comment:op.comment||''}})});
       const data=await res.json();op.ms=Date.now()-t0;
       if(data.ok){op.status='done';op.remaining=data.remaining;op.duplicate=!!data.duplicate;op.sentAt=Date.now();sOk()}
-      else{op.status='rejected';op.error=data.error;sErr();buzz([60,40,60]);toast('Отклонено: '+data.error)}
+      else{
+        op.status='rejected';op.error=data.error;sErr();buzz([60,40,60]);toast('Отклонено: '+data.error);
+        if(/нет доступа/i.test(String(data.error))){flushing=false;updateNet();show('setup');toast('Токен отключён — нужен новый QR');return}
+      }
     }catch(e){
       op.status='failed';op.attempts=(op.attempts||0)+1;
       op.error=(e.name==='AbortError'?'таймаут 20с':'сеть: '+e.message);
@@ -882,7 +866,7 @@ async function flush(){
 $('sendAll').onclick=()=>{ops.forEach(o=>{if(o.status==='failed'||o.status==='queued'){o.status='queued';o.attempts=0}});saveOps();renderJournal();flush();toast('Отправляю очередь')};
 $('clearDone').onclick=()=>{const snap=ops.slice();ops=ops.filter(o=>o.status!=='done');saveOps();renderJournal();updateNet();renderStats();
   toast('Завершённые очищены','Вернуть',()=>{ops=snap;saveOps();renderJournal();updateNet();renderStats()})};
-window.addEventListener('online',()=>{ops.forEach(o=>{if(o.status==='failed')o.attempts=0});saveOps();updateNet();toast('Сеть вернулась — отправляю');flush()});
+window.addEventListener('online',()=>{ops.forEach(o=>{if(o.status==='failed')o.attempts=0});saveOps();updateNet();toast('Сеть вернулась — отправляю');flush();probe()});
 window.addEventListener('offline',()=>{updateNet();toast('Офлайн: операции копятся на устройстве')});
 function updateNet(){
   const pend=ops.filter(o=>['queued','sending','failed'].includes(o.status)).length;
@@ -902,7 +886,6 @@ function renderStats(){
   $('stDone').textContent=ops.filter(o=>o.status==='done').length;
 }
 
-/* ---------- журнал ---------- */
 $('filters').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;view=c.dataset.v;
   document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x===c));renderJournal()};
 $('sortBtn').onclick=()=>{sort=sort==='new'?'old':sort==='old'?'qty':'new';
@@ -952,9 +935,9 @@ function openDetail(id){
     o.returned=true;ops.unshift(rev);saveOps();renderJournal();updateNet();closeSheets();sOk();toast('Возврат создан');flush()};
 }
 
-/* ---------- остатки ---------- */
 function renderStockFilters(){
-  $('stockFilters').innerHTML=['Все'].concat(PLACES).map(p=>'<button class="chip'+(p===stockPlace?' on':'')+'" data-p="'+esc(p)+'">'+esc(p)+'</button>').join('');
+  const list=(catalog&&catalog.places)||PLACES;
+  $('stockFilters').innerHTML=['Все'].concat(list).map(p=>'<button class="chip'+(p===stockPlace?' on':'')+'" data-p="'+esc(p)+'">'+esc(p)+'</button>').join('');
   $('lowOnly').classList.toggle('on',lowOnly);
 }
 $('stockFilters').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;stockPlace=c.dataset.p;renderStockFilters();renderStock()};
@@ -967,7 +950,7 @@ async function loadCatalog(){
   if(!j||!j.ok){$('stockState').textContent='Не удалось загрузить';sErr();return}
   catalog={places:j.places,items:j.items,at:Date.now()};save(LS.cat,catalog);
   $('stockState').textContent='Обновлено '+new Date(catalog.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-  renderStock();sOk();
+  renderStockFilters();renderStock();sOk();
 }
 function renderStock(){
   if(!catalog){$('stockList').innerHTML='';$('stockEmpty').classList.remove('hidden');return}
@@ -981,7 +964,6 @@ function renderStock(){
       '<div class="is mono">'+esc(it.sku)+'</div><div class="badges">'+badges+'</div></div></div>'}).join('');
 }
 
-/* ---------- продажи ---------- */
 function renderSalesFilters(){
   const places=['Все'].concat((sales&&sales.places)||SHOPS);
   $('salesFilters').innerHTML=places.map(p=>'<button class="chip'+(p===salesPlace?' on':'')+'" data-p="'+esc(p)+'">'+esc(p)+'</button>').join('');
@@ -993,7 +975,7 @@ async function loadSales(){
   $('salesState').textContent='Загружаю…';
   const j=await api({action:'sales',limit:800},25000);
   if(!j||!j.ok){$('salesState').textContent='Не удалось загрузить';sErr();return}
-  sales={rows:j.rows,places:SHOPS,at:Date.now()};save(LS.sal,sales);
+  sales={rows:j.rows,places:j.places||SHOPS,at:Date.now()};save(LS.sal,sales);
   $('salesState').textContent='Обновлено '+new Date(sales.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
   renderSalesFilters();renderSales();sOk();
 }
@@ -1016,18 +998,22 @@ function renderSales(){
   $('salesList').innerHTML=html;
 }
 
-/* ---------- настройки ---------- */
 function renderSettings(){
   const ok=!!(cfg.url&&cfg.token);
   $('setCard').classList.toggle('bad',!ok);
   $('setIcon').innerHTML=svg(ok?'check':'alert',22);
   $('setConn').textContent=ok?'Подключено':'Не подключено';
-  $('setShop').textContent=shopLock?place:'Администратор · все магазины';
+  $('setShop').textContent=locked?(myName||lockedPlace):'Администратор · все магазины';
   $('setUrl').textContent=cfg.url||'—';
-  $('buildLine').textContent='Сборка '+BUILD+' · операций: '+ops.length;
-  $('sheetBtn').classList.toggle('hidden',!!shopLock||!cfg.sheet);
+  $('accessLine').textContent=serverV>=5
+    ? ('Роль: '+(locked?'продавец':'админ')+(lockedPlace?' · место: '+lockedPlace:'')+
+       ' · операции: '+kindsAllowed().map(k=>KINDS[k].label).join(', '))
+    : 'Сервер старой версии: права проверяются только общим паролем. Обнови Apps Script до v5.';
+  $('buildLine').textContent='Сборка '+BUILD+' · сервер v'+serverV+' · операций: '+ops.length;
+  $('sheetBtn').classList.toggle('hidden',locked||!cfg.sheet);
   renderSizeChips();
 }
+$('whoBtn').onclick=async()=>{await probe(true);toast('Права обновлены')};
 $('sheetBtn').onclick=()=>{if(cfg.sheet)window.open(cfg.sheet,'_blank','noopener')};
 $('testBtn').onclick=async()=>{
   if(!cfg.url){$('testLine').textContent='Нет адреса';return}
@@ -1040,40 +1026,68 @@ $('testBtn').onclick=async()=>{
   }catch(e){$('testLine').textContent='Нет связи: '+(e.name==='AbortError'?'таймаут':e.message);$('testLine').style.color='var(--bad)';sErr()}};
 $('resetBtn').onclick=()=>openSheet('resetSheet');
 $('resetNo').onclick=closeSheets;
-$('resetYes').onclick=()=>{cfg={url:'',token:'',shop:'0',sheet:''};save(LS.cfg,cfg);shopLock=null;kind='продажа';
+$('resetYes').onclick=()=>{cfg={url:'',token:'',shop:'0',sheet:'',role:'',place:'',name:''};save(LS.cfg,cfg);
+  locked=false;lockedPlace='';myName='';allowed=null;serverV=4;kind='продажа';
   applyLock();closeSheets();show('setup');toast('Подключение сброшено')};
 
-/* ---------- конфиг и QR ---------- */
 function parseConfig(text){
   let t=clean(text);if(!t)return null;
   const pipe=t.split('|').map(clean);
-  if(/^sklad$/i.test(pipe[0])&&pipe.length>=3)return{url:pipe[1],token:pipe[2],shop:pipe[3]||'0',sheet:pipe[4]||''};
-  if(pipe.length>=3&&/^https?:\/\//i.test(pipe[0]))return{url:pipe[0],token:pipe[1],shop:pipe[2]||'0',sheet:pipe[3]&&/^https?:/.test(pipe[3])?pipe[3]:''};
+  if(/^sklad$/i.test(pipe[0])&&pipe.length>=3)return{url:pipe[1],token:pipe[2],shop:pipe[3]||'0'};
+  if(pipe.length>=3&&/^https?:\/\//i.test(pipe[0]))return{url:pipe[0],token:pipe[1],shop:pipe[2]||'0'};
   const semi=t.split(/[;\n\r]+/).map(clean).filter(Boolean);
-  if(semi.length>=3&&/^sklad$/i.test(semi[0]))return{url:semi[1],token:semi[2],shop:semi[3]||'0',sheet:semi[4]||''};
+  if(semi.length>=3&&/^sklad$/i.test(semi[0]))return{url:semi[1],token:semi[2],shop:semi[3]||'0'};
   if(t.startsWith('{')){try{const j=JSON.parse(t);const u=j.url||j.exec||j.u;
-    if(u)return{url:u,token:j.token||j.secret||j.t||'',shop:String(j.shop??j.s??'0'),sheet:j.sheet||''}}catch{}}
+    if(u)return{url:u,token:j.token||j.secret||j.t||'',shop:String(j.shop??j.s??'0')}}catch{}}
   const grab=src=>{const p=new URLSearchParams(src);const url=p.get('url')||p.get('exec')||p.get('u');
-    if(url)return{url,token:p.get('token')||p.get('secret')||p.get('t')||'',shop:p.get('shop')||p.get('s')||'0',sheet:p.get('sheet')||''};return null};
+    if(url)return{url,token:p.get('token')||p.get('secret')||p.get('t')||'',shop:p.get('shop')||p.get('s')||'0'};return null};
   try{const u=new URL(t);const a=grab(u.search);if(a)return a;
     if(u.hash.length>1){const b=grab(u.hash.slice(1));if(b)return b}}catch{}
   if(/url=|exec=|token=/i.test(t)){const b=grab(t.replace(/^[^?]*\?/,'').replace(/^#/,''));if(b)return b}
   const m=t.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/exec/i);
-  if(m)return{url:m[0],token:'',shop:'0',sheet:''};
+  if(m)return{url:m[0],token:'',shop:'0'};
   return null;
 }
 function applyConfig(c){
   const s=String(c.shop||'0');
-  cfg={url:clean(c.url),token:clean(c.token||''),shop:s,sheet:clean(c.sheet||'')};save(LS.cfg,cfg);
-  if(['1','2','3','4'].includes(s)){shopLock=+s;place=SHOPS[+shopLock-1];kind='продажа'}else{shopLock=null}
-  if(!shopLock){gen={url:cfg.url,token:cfg.token,shop:s,sheet:cfg.sheet};save(LS.gen,gen)}
-  else{gen={url:'',token:'',shop:'0',sheet:''};save(LS.gen,gen)}
-  applyLock();renderCtx();updateNet();show('main');sOk();buzz(40);toast('Подключено');flush();
+  cfg={url:clean(c.url),token:clean(c.token||''),shop:s,sheet:'',role:'',place:'',name:''};save(LS.cfg,cfg);
+  if(['1','2','3','4'].includes(s)){locked=true;lockedPlace=SHOPS[+s-1];place=lockedPlace;kind='продажа'}
+  else{locked=false;lockedPlace=''}
+  if(!locked){gen={url:cfg.url,token:cfg.token,shop:s};save(LS.gen,gen)}
+  else{gen={url:'',token:'',shop:'0'};save(LS.gen,gen)}
+  catalog=null;sales=null;save(LS.cat,null);save(LS.sal,null);
+  applyLock();renderCtx();updateNet();show('main');sOk();buzz(40);toast('Подключено');
+  probe().then(()=>flush());
+}
+async function probe(manual){
+  if(!cfg.url||!cfg.token)return;
+  if(!navigator.onLine)return;
+  const j=await api({action:'whoami'},12000);
+  if(j&&j.ok&&j.role){
+    serverV=j.version||5;
+    allowed=Array.isArray(j.types)&&j.types.length?j.types.filter(k=>KINDS[k]):null;
+    if(Array.isArray(j.places)&&j.places.length){
+      PLACES=j.places.slice();
+      SHOPS=PLACES.filter(p=>p!=='Склад');
+      if(!SHOPS.length)SHOPS=PLACES.slice();
+    }
+    if(j.role==='продавец'){locked=true;lockedPlace=j.place||lockedPlace||SHOPS[0];place=lockedPlace;myName=j.name||''}
+    else{locked=false;lockedPlace='';myName=j.name||'Администратор'}
+    cfg.role=j.role;cfg.place=lockedPlace;cfg.name=myName;cfg.sheet=j.sheet||'';save(LS.cfg,cfg);
+    catalog=null;sales=null;save(LS.cat,null);save(LS.sal,null);
+    applyLock();renderCtx();renderNav();if(curScreen==='settings')renderSettings();
+    if(manual)sOk();
+  }else if(j&&j.ok===false&&/нет доступа/i.test(String(j.error||''))){
+    locked=false;applyLock();show('setup');sErr();toast('Токен отключён — нужен новый QR настройки');
+  }else{
+    serverV=4;allowed=null;
+    if(curScreen==='settings')renderSettings();
+  }
 }
 function openGen(){
-  if(shopLock){toast('Создавать QR может только администратор');return}
+  if(locked){toast('Создавать QR может только администратор');return}
   $('genUrl').value=gen.url||cfg.url||'';$('genToken').value=gen.token||cfg.token||'';
-  $('genShop').value=gen.shop||'0';$('genSheetUrl').value=gen.sheet||cfg.sheet||'';
+  $('genShop').value=gen.shop||'0';
   $('genQr').classList.add('hidden');$('genStr').classList.add('hidden');
   $('genActions').classList.add('hidden');$('genWarn').classList.add('hidden');
   openSheet('genSheet');
@@ -1082,24 +1096,22 @@ $('genFromSetup').onclick=openGen;
 $('genFromSettings').onclick=openGen;
 $('genClose').onclick=closeSheets;
 $('genMake').onclick=()=>{
-  const url=clean($('genUrl').value),token=clean($('genToken').value),shop=$('genShop').value,sheet=clean($('genSheetUrl').value);
+  const url=clean($('genUrl').value),token=clean($('genToken').value),shop=$('genShop').value;
   const warn=$('genWarn');
   if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(url)){
     warn.textContent='Адрес должен заканчиваться на /exec';warn.classList.remove('hidden');sErr();return}
-  if(!token){warn.textContent='Заполни пароль SECRET — тот же, что в скрипте.';warn.classList.remove('hidden');sErr();return}
-  if(/[|\s#&=]/.test(token)){warn.textContent='Пароль: только латиница, цифры, дефис, подчёркивание.';warn.classList.remove('hidden');sErr();return}
-  if(sheet&&!/^https:\/\/docs\.google\.com\/spreadsheets\//i.test(sheet)){
-    warn.textContent='Ссылка на таблицу должна начинаться с https://docs.google.com/spreadsheets/';warn.classList.remove('hidden');sErr();return}
+  if(!token){warn.textContent='Вставь токен из листа «Доступ».';warn.classList.remove('hidden');sErr();return}
+  if(/[|\s#&=]/.test(token)){warn.textContent='Токен: только латиница, цифры, дефис, подчёркивание.';warn.classList.remove('hidden');sErr();return}
   warn.classList.add('hidden');
-  gen={url,token,shop,sheet};save(LS.gen,gen);
-  const str='SKLAD|'+url+'|'+token+'|'+shop+(shop==='0'&&sheet?'|'+sheet:'');
+  gen={url,token,shop};save(LS.gen,gen);
+  const str='SKLAD|'+url+'|'+token+'|'+shop;
   $('genStr').textContent=str;$('genStr').classList.remove('hidden');$('genActions').classList.remove('hidden');
   const box=$('genQr');box.classList.remove('hidden');
   if(typeof qrcode==='undefined'){box.innerHTML='<div style="color:#15181C;font-size:13px;text-align:center;padding:18px">Библиотека QR не загрузилась.<br>Скопируй строку ниже в любой генератор.</div>'}
   else{try{const qr=qrcode(0,'M');qr.addData(str);qr.make();
     box.innerHTML=qr.createSvgTag({cellSize:6,margin:4,scalable:true});
     const s=box.querySelector('svg');if(s){s.removeAttribute('width');s.removeAttribute('height')}}
-    catch(e){box.innerHTML='<div style="color:#15181C;padding:18px;font-size:13px">Строка слишком длинная. Убери ссылку на таблицу.</div>'}}
+    catch(e){box.innerHTML='<div style="color:#15181C;padding:18px;font-size:13px">Строка слишком длинная для QR.</div>'}}
   sOk();buzz(30);
 };
 $('genCopy').onclick=async()=>{const s=$('genStr').textContent;
@@ -1107,7 +1119,6 @@ $('genCopy').onclick=async()=>{const s=$('genStr').textContent;
   catch{const r=document.createRange();r.selectNodeContents($('genStr'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast('Выделено — скопируй вручную')}};
 $('genApply').onclick=()=>{const c=parseConfig($('genStr').textContent);if(c&&c.url&&c.token){closeSheets();applyConfig(c)}};
 
-/* ---------- шторки и тосты ---------- */
 function openSheet(id){$('scrim').classList.add('on');$(id).classList.add('on')}
 function closeSheets(){$('scrim').classList.remove('on');document.querySelectorAll('.sheet').forEach(s=>{s.classList.remove('on');s.style.transform='';s.style.transition=''})}
 $('scrim').onclick=closeSheets;
@@ -1115,25 +1126,25 @@ function toast(msg,action,fn){const el=document.createElement('div');el.classNam
   if(action){const b=document.createElement('button');b.textContent=action;b.onclick=()=>{fn&&fn();el.remove()};el.appendChild(b)}
   $('toasts').appendChild(el);setTimeout(()=>el.remove(),action?6000:3200)}
 
-/* ---------- старт ---------- */
 (function init(){
   applySet();seedHistory();
   let stuck=0;
   ops.forEach(o=>{if(o.status==='sending'){o.status='queued';stuck++}});
   if(stuck){saveOps();toast('Восстановлено незавершённых: '+stuck)}
-  if(['1','2','3','4'].includes(String(cfg.shop))){shopLock=+cfg.shop;place=SHOPS[+shopLock-1];kind='продажа'}
+  if(cfg.role==='продавец'&&cfg.place){locked=true;lockedPlace=cfg.place;place=cfg.place;myName=cfg.name||'';kind='продажа'}
+  else if(['1','2','3','4'].includes(String(cfg.shop))){locked=true;lockedPlace=SHOPS[+cfg.shop-1];place=lockedPlace;kind='продажа'}
   const q=new URLSearchParams(location.search);
   const shop=q.get('shop');
-  if(['1','2','3','4'].includes(shop)){shopLock=+shop;place=SHOPS[+shop-1];kind='продажа';cfg.shop=shop;save(LS.cfg,cfg)}
+  if(['1','2','3','4'].includes(shop)){locked=true;lockedPlace=SHOPS[+shop-1];place=lockedPlace;kind='продажа';cfg.shop=shop;save(LS.cfg,cfg)}
   const link=parseConfig(location.href);
   if(link&&link.url&&link.token)applyConfig(link);
   if(location.hash||q.get('url')||q.get('token'))history.replaceState({sklad:0},'',location.pathname);
-  if(!shopLock){const m=q.get('mode');if(m==='sale')kind='продажа';if(m==='in')kind='приход'}
+  if(!locked){const m=q.get('mode');if(m==='sale')kind='продажа';if(m==='in')kind='приход'}
   applyLock();renderCtx();updateNet();
   if(!(cfg.url&&cfg.token))show('setup');
-  else if(!shopLock&&q.get('view')==='journal')show('journal');
+  else if(!locked&&q.get('view')==='journal')show('journal');
   else show('main');
-  if(cfg.url&&cfg.token)flush();
+  if(cfg.url&&cfg.token)probe().then(()=>flush());
 })();
 </script>
 
